@@ -35,13 +35,26 @@
      1. CONFIG – everything an organiser may want to tweak lives here
      ------------------------------------------------------------------- */
   const CONFIG = {
-    GAME_SECONDS: 90,               // clock starts on the Choose a Business Category screen
+    GAME_SECONDS: 90,               // total shown on the start / How to Play screens (= sum of the rounds)
+    ROUND_SECONDS: [40, 30, 20],    // each business is a round with its own clock – faster every round
+    WRONG_PENALTY_S: 5,             // a wrong tap takes this many seconds off the round clock (0 = off)
+    ROUND_SPLASH_MS: 1700,          // "ROUND 2 · 30 SECONDS · GO!" before each round (clock paused)
     BUSINESSES_PER_ROUND: 3,        // a game = 3 businesses (not all 6) – shorter and less tiring
-    MANUAL_PICKS: 1,                // the player only chooses the FIRST business; every next
+    MANUAL_PICKS: 0,                // 0 = no manual pick: the game shuffles the businesses itself
+    // ROUND 1 (40 s) is always ONE of these, picked at random; rounds 2 and 3 (30 s, 20 s)
+    // are shuffled from the OTHER business sectors (Real Estate, Health Care, Automotive, Tourism).
+    FIRST_ROUND_POOL: ['financial-services', 'consumer'],   // consumer = F & B
+    // BRAND LOGOS come from your own folder assets/logos/brands/ – each brand's exact
+    // file name is its  logo: '…'  line in BRANDS below (names must match exactly, incl. capitals).
+    ONLINE_LOGOS: false,            // true = if a local file is missing, try the internet links as a backup
+    SHUFFLE_MS: 2200,               // roulette-style highlight on the category screen
+    REVEAL_STEP_MS: 520,            // the 3 chosen cards light up one by one
+    REVEAL_HOLD_MS: 1300,           // pause on the result before the first business opens                // the player only chooses the FIRST business; every next
                                     // unfinished business then opens automatically (less effort)
-    MATCH_FEEDBACK_MS: 700,         // the last matched tile pops before the Discovery pop-up opens
+    MATCH_FEEDBACK_MS: 850,         // the last matched tile pops before the Discovery pop-up opens
     DISCOVERY_MS: 15000,            // Discovery pop-up about the BRAND after every correct match (game clock paused)
-    DISCOVERY_MIN_MS: 900,          // ignore taps on the pop-up for this long (no accidental skips)
+    DISCOVERY_MIN_MS: 900,
+    TIMEUP_POPUP_MS: 12000,         // "Time's up – you haven't found all the brands" pop-up, then the family screen          // ignore taps on the pop-up for this long (no accidental skips)
     WRONG_SHOW_TAP_MS: 1100,        // wrong brand: red shake + its real business label
     BANNER_MS: 1500,                // "F & B complete!" / "Next business" banner
     PAUSE_TIMER_DURING_BANNER: true,
@@ -51,7 +64,7 @@
     POPUP_MIN_MS: 1200,             // pop-up can be tapped away after this
     PAUSE_TIMER_DURING_POPUP: true, // reading time is never taken from the player
     RESULT_IDLE_MS: 12000,          // PRD 3.9 – auto-reset from result screen
-    INSTRUCTIONS_IDLE_MS: 45000,    // safety reset if someone walks away mid-flow
+    INSTRUCTIONS_IDLE_MS: 0,        // 0 = How to Play stays until START GAME is tapped (no auto-return to the start screen)
     TICK_FROM_SECONDS: 10,          // tick sound + red timer in the final seconds
     WARN_FROM_SECONDS: 20,          // orange timer
 
@@ -75,17 +88,17 @@
      ------------------------------------------------------------------- */
   const SECTORS = [
     // desc = the line shown on the Discovery pop-up for this business
-    { id: 'real-estate',        name: 'Real Estate',        color: '#6A4C93', icon: 'assets/sectors/real-estate.svg',
+    { id: 'real-estate',        name: 'Real Estate',        color: '#6A4C93', icon: 'assets/sectors/real-estate.svg', art: 'assets/sectors/3d/real-estate.png',
       desc: 'Building vibrant communities and spaces for a better living.' },
-    { id: 'consumer',           name: 'F & B',              color: '#F58A1F', icon: 'assets/sectors/consumer.svg',
+    { id: 'consumer',           name: 'F & B',              color: '#F58A1F', icon: 'assets/sectors/consumer.svg', art: 'assets/sectors/3d/f-and-b.png',
       desc: 'Serving well-loved food and dining brands to families across Myanmar.' },
-    { id: 'financial-services', name: 'Financial Services', color: '#004E95', icon: 'assets/sectors/financial-services.svg',
+    { id: 'financial-services', name: 'Financial Services', color: '#004E95', icon: 'assets/sectors/financial-services.svg', art: 'assets/sectors/3d/financial-services.png',
       desc: 'Banking, digital payments, lending and leasing that help people and businesses grow.' },
-    { id: 'health-care',        name: 'Health Care',        color: '#D6336C', icon: 'assets/sectors/health-care.svg',
+    { id: 'health-care',        name: 'Health Care',        color: '#D6336C', icon: 'assets/sectors/health-care.svg', art: 'assets/sectors/3d/health-care.png',
       desc: 'Caring for communities with trusted, quality healthcare.' },
-    { id: 'automotive',         name: 'Automotive',         color: '#37474F', icon: 'assets/sectors/automotive.svg',
+    { id: 'automotive',         name: 'Automotive',         color: '#37474F', icon: 'assets/sectors/automotive.svg', art: 'assets/sectors/3d/automotive.png',
       desc: 'Vehicles, machinery and services that keep Myanmar moving.' },
-    { id: 'tourism',            name: 'Tourism',            color: '#0097A7', icon: 'assets/sectors/tourism.svg',
+    { id: 'tourism',            name: 'Tourism',            color: '#0097A7', icon: 'assets/sectors/tourism.svg', art: 'assets/sectors/3d/tourism.png',
       desc: 'Creating memorable travel and hospitality experiences across Myanmar.' },
   ];
 
@@ -118,12 +131,7 @@
     'wave-money':  { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/WaveMoney.png?width=800', fit: 'contain', pad: 12, bg: '#ffffff',
                      fallbacks: ['https://en.wikipedia.org/wiki/Special:FilePath/WaveMoney.png', siteIcon('wavemoney.com.mm')] },
     // LinkedIn logos are squares with their own background – shown edge-to-edge
-    'yoma-fleet':  { url: 'https://media.licdn.com/dms/image/v2/D560BAQGq1S0fL2gMCQ/company-logo_200_200/B56Z2pJMh2IUAM-/0/1776659254392/yoma_fleet_logo?e=2147483647&v=beta&t=VML_ByyPSi_MlzVhj5Dc03fmJTfipkIKkFEQafIRnKQ', pad: 4 },
-    // official colour logo from yomafinance.com (YDL's own website); square site icon as backup
-    // full-colour YDL logo (yomafinance.com) first; the colour wordmark SVG is the backup
-    'yoma-digital-lending': { url: 'https://www.yomafinance.com/wp-content/uploads/2026/09/cropped-logo-color-a4-1Asset-2@512x-270x270.png',
-                     fit: 'contain', pad: 10, bg: '#ffffff',
-                     fallbacks: ['https://www.yomafinance.com/wp-content/uploads/2026/08/logo-color-a4-1Asset-1.svg', siteIcon('yomafinance.com')] },
+    'yoma-fleet':  { url: 'https://media.licdn.com/dms/image/v2/D560BAQGq1S0fL2gMCQ/company-logo_200_200/B56Z2pJMh2IUAM-/0/1776659254392/yoma_fleet_logo?e=2147483647&v=beta&t=VML_ByyPSi_MlzVhj5Dc03fmJTfipkIKkFEQafIRnKQ' },
     'pun-hlaing':  { url: 'https://fmi.com.mm/wp-content/uploads/2026/07/first-myanmar-investment-fmi-home-banner-pun-hlaing-hospital-logo.webp',
                      fallbacks: [siteIcon('punhlainghospitals.com')] },
     'yoma-motors': { url: 'https://media.licdn.com/dms/image/v2/D560BAQG8hPzyaIvbyQ/company-logo_200_200/B56ZeG9rMsGQAQ-/0/1750316004716?e=2147483647&v=beta&t=ETl-VHLd1h1nu8s_Chb6LbGhRkL8MfplRVJ98vdhqCU', pad: 4 },
@@ -132,25 +140,23 @@
   const LOGO_MIN_PX = 40;           // smaller pictures (e.g. a blank 16px site icon) are skipped
 
   const BRANDS = [
-    { id: 'yoma-land',   name: 'Yoma Land',            mono: 'YL',   sector: 'real-estate',        logo: 'assets/logos/yoma-land.png',
+    { id: 'yoma-land',   name: 'Yoma Land',            mono: 'YL',   sector: 'real-estate',        logo: 'assets/logos/brands/yoma-land.png',
       desc: 'A leading property developer building safe, vibrant townships such as Star City, Pun Hlaing Estate and Yoma Central.' },
-    { id: 'kfc',         name: 'KFC',                  mono: 'KFC',  sector: 'consumer',           logo: 'assets/logos/kfc.png',
+    { id: 'kfc',         name: 'KFC',                  mono: 'KFC',  sector: 'consumer',           logo: 'assets/logos/brands/kfc.jpg',
       desc: 'The first global quick service restaurant brand in Myanmar, open since June 2015 and expanding quickly.' },
-    { id: 'ykko',        name: 'YKKO',                 mono: 'YKKO', sector: 'consumer',           logo: 'assets/logos/ykko.png',
+    { id: 'ykko',        name: 'YKKO',                 mono: 'YKKO', sector: 'consumer',           logo: 'assets/logos/brands/YKKO-Logo.png',
       desc: 'Founded in Yangon in 1988, YKKO is now one of Myanmar’s largest restaurant chains.' },
-    { id: 'yoma-bank',   name: 'Yoma Bank',            mono: 'YB',   sector: 'financial-services', logo: 'assets/logos/yoma-bank.png',
+    { id: 'yoma-bank',   name: 'Yoma Bank',            mono: 'YB',   sector: 'financial-services', logo: 'assets/logos/brands/yoma-bank.jpg',
       desc: 'One of Myanmar’s fastest-developing private banks for over 30 years, pioneering digital banking innovations.' },
-    { id: 'wave-money',  name: 'Wave Money',           mono: 'WM',   sector: 'financial-services', logo: 'assets/logos/wave-money.png',
+    { id: 'wave-money',  name: 'Wave Money',           mono: 'WM',   sector: 'financial-services', logo: 'assets/logos/brands/wave-money.png',
       desc: 'Since 2016, Wave Money has built a substantial financial services platform throughout Myanmar.' },
-    { id: 'yoma-fleet',  name: 'Yoma Fleet',           mono: 'YF',   sector: 'financial-services', logo: 'assets/logos/yoma-fleet.png',
+    { id: 'yoma-fleet',  name: 'Yoma Fleet',           mono: 'YF',   sector: 'financial-services', logo: 'assets/logos/brands/Yoma Fleet.png',
       desc: 'One of the largest vehicle lease and rental operators in Myanmar.' },
-    { id: 'yoma-digital-lending', name: 'Yoma Digital Lending', mono: 'YDL', sector: 'financial-services', logo: 'assets/logos/yoma-digital-lending.png',
-      desc: 'A digital lender offering instalment, agricultural, nano and cash loans to widen access to credit.' },
-    { id: 'pun-hlaing',  name: 'Pun Hlaing Hospitals', mono: 'PH',   sector: 'health-care',        logo: 'assets/logos/pun-hlaing.png',
+    { id: 'pun-hlaing',  name: 'Pun Hlaing Hospitals', mono: 'PH',   sector: 'health-care',        logo: 'assets/logos/brands/Pun Hlaing Hospitals.png',
       desc: 'Its flagship hospital at Pun Hlaing Estate is the first and only JCI-accredited hospital in Myanmar.' },
-    { id: 'yoma-motors', name: 'Yoma Motors',          mono: 'YM',   sector: 'automotive',         logo: 'assets/logos/yoma-motors.png',
+    { id: 'yoma-motors', name: 'Yoma Motors',          mono: 'YM',   sector: 'automotive',         logo: 'assets/logos/brands/YOMA Motors.jpg',
       desc: 'Imports, distributes and services leading brands such as New Holland, Case, Hino and FPT, with eight branches nationwide.' },
-    { id: 'memories',    name: 'Memories Group',       mono: 'MG',   sector: 'tourism',            logo: 'assets/logos/memories.png',
+    { id: 'memories',    name: 'Memories Group',       mono: 'MG',   sector: 'tourism',            logo: 'assets/logos/brands/Memories Group.png',
       desc: 'A leading tourism company delivering beautifully crafted, one-of-a-kind experiences in Myanmar.' },
   ];
 
@@ -159,16 +165,35 @@
   // Table (out of 10): 10/10 Insider · 8–9 Explorer · 6–7 Navigator · <6 Discoverer.
   // A game has 3 businesses (3–8 brands), so the same table is applied as a share: 100% · 80% · 60%.
   // prize = what staff hand out for each title (edit freely).
+  // DRAFT prizes – replace with the final gifts. Shown on the How to Play "Rewards" panel AND the result screen.
   const TIERS = {
-    insider:    { icon: '🏆', label: 'Yoma Insider',    prize: 'Yoma Insider Gift',     confetti: 120,
-                  title: 'You know ONE YOMA inside out!' },
-    explorer:   { icon: '⭐', label: 'Yoma Explorer',   prize: 'Yoma Explorer Gift',    confetti: 70,
-                  title: 'A great eye for our brands!' },
-    navigator:  { icon: '🧭', label: 'Yoma Navigator',  prize: 'Yoma Navigator Gift',   confetti: 30,
-                  title: 'You found your way around the group!' },
-    discoverer: { icon: '🌱', label: 'Yoma Discoverer', prize: 'ONE YOMA Souvenir',     confetti: 0,
-                  title: 'Every match is a new discovery!' },
+    insider:    { icon: '🏆', label: 'Yoma Insider',    short: '100%', rule: 'All brands on the first try',
+                  prize: 'Premium Gift Box',   prizeNote: 'Power bank + tumbler + tote bag',  confetti: 120,
+                  title: 'You know ONE YOMA inside out!', accent: 'inside out!', medal: 'assets/medals/yoma-insider.png' },
+    explorer:   { icon: '⭐', label: 'Yoma Explorer',   short: '80%+', rule: '80% or more on the first try',
+                  prize: 'Insulated Tumbler',  prizeNote: 'Stainless steel, 500 ml',      confetti: 70,
+                  title: 'A great eye for our brands!', accent: 'our brands!', medal: 'assets/medals/yoma-explorer.png' },
+    navigator:  { icon: '🧭', label: 'Yoma Navigator',  short: '60%+', rule: '60% or more on the first try',
+                  prize: 'Canvas Tote Bag',    prizeNote: 'ONE YOMA design',    confetti: 30,
+                  title: 'You found your way around the group!', accent: 'the group!', medal: 'assets/medals/yoma-navigator.png' },
+    discoverer: { icon: '🌱', label: 'Yoma Discoverer', short: 'Any', rule: 'Every player',
+                  prize: 'Keychain',           prizeNote: 'Souvenir for taking part',     confetti: 0,
+                  title: 'Every match is a new discovery!', accent: 'discovery!', medal: 'assets/medals/yoma-discoverer.png' },
   };
+
+  // How to Play – left "Rewards" panel, built from TIERS so it always matches the result screen
+  function renderRewards() {
+    const box = document.getElementById('ht-rewards-list');
+    if (!box) return;
+    box.innerHTML = Object.entries(TIERS).map(([id, t], i) => `
+      <tr class="rw rw-${id}" style="--i:${i}">
+        <td class="rw-title"><div class="rw-tc"><span class="rw-emo">${t.icon}</span>
+          <span class="rw-name"><small>${esc(t.label.split(' ')[0])}</small><b>${esc(t.label.split(' ').slice(1).join(' '))}</b></span></div></td>
+        <td class="rw-need"><span>${esc(t.short)}</span></td>
+        <td class="rw-gift"><strong>${esc(t.prize)}</strong><small>${esc(t.prizeNote || '')}</small></td>
+      </tr>`).join('');
+  }
+
   const TOTAL_BRANDS = BRANDS.length;
 
   const TIER_RULES = { INSIDER: 1.0, EXPLORER: 0.8, NAVIGATOR: 0.6 };   // share of the game's brands on the first try
@@ -227,6 +252,10 @@
       firstTry: document.querySelectorAll('[data-firsttry]'),
       timers: document.querySelectorAll('.cg-timer'),
     },
+    tb: { root: $('tb'), fill: $('tb-fill'), secs: $('tb-secs'), minus: $('tb-minus') },
+    rs: { root: $('rs'), card: $('rs-card'), no: $('rs-no'), icon: $('rs-icon'), name: $('rs-name'), secs: $('rs-secs') },
+    tu: { root: $('tu'), card: $('tu-card'), found: $('tu-found'), total: $('tu-total'), fill: $('tu-fill'),
+          missed: $('tu-missed'), secs: $('tu-secs'), title: $('tu-title'), sub: $('tu-sub'), tier: $('tu-tier'), hype: $('tu-hype') },
     dc: {
       root: $('dc'), card: $('dc-card'), visual: $('dc-visual'),
       logo: $('dc-logo'), sectorIcon: $('dc-sector-icon'), sectorName: $('dc-sector-name'), title: $('dc-title'), desc: $('dc-desc'),
@@ -234,7 +263,7 @@
     },
     br: {
       grid: $('br-grid'), cat: $('br-cat'), catIcon: $('br-cat-icon'), catName: $('br-cat-name'), catCount: $('br-cat-count'),
-      find: $('br-find'), picks: $('br-picks'), pill: $('br-pill'), hint: $('br-hint'), hintText: $('br-hint-text'),
+      find: $('br-find'), picks: $('br-picks'), pill: $('br-pill'), hint: $('br-hint'), hintText: $('br-hint-text'), slots: $('br-slots'),
       banner: $('br-banner'), bannerCard: $('br-banner-card'), bannerKicker: $('br-banner-kicker'),
       bannerIcon: $('br-banner-icon'), bannerTitle: $('br-banner-title'), bannerSub: $('br-banner-sub'),
     },
@@ -261,6 +290,49 @@
   /* -------------------------------------------------------------------
      4. STAGE SCALING – fixed 1920x1080 canvas, letterboxed to any screen
      ------------------------------------------------------------------- */
+  /* Full screen: hides the browser's address bar and tabs.
+     Browsers only allow this straight after a tap, so it runs on the
+     button's own 'click' (a touch 'pointerdown' is not enough). */
+  const FullScreen = {
+    isOn() { return !!(document.fullscreenElement || document.webkitFullscreenElement); },
+    supported() {
+      const d = document.documentElement;
+      return !!(d.requestFullscreen || d.webkitRequestFullscreen);
+    },
+    enter() {
+      const d = document.documentElement;
+      const req = d.requestFullscreen || d.webkitRequestFullscreen;
+      if (!req) return;
+      try { const p = req.call(d, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } catch (_) {}
+    },
+    exit() {
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (!ex) return;
+      try { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } catch (_) {}
+    },
+    sync() {
+      const b = document.getElementById('btn-fullscreen');
+      if (!b) return;
+      const on = FullScreen.isOn();
+      b.classList.toggle('is-full', on);
+      b.querySelector('.fs-label').textContent = on ? 'Exit full screen' : 'Full screen';
+      setTimeout(fitStage, 60);                       // re-fit the 1920×1080 stage to the new size
+    },
+    init() {
+      const b = document.getElementById('btn-fullscreen');
+      if (!b) return;
+      if (!FullScreen.supported()) { b.hidden = true; return; }
+      b.addEventListener('click', () => {
+        if (Studio.isOpen()) return;
+        Sound.play('tap');
+        FullScreen.isOn() ? FullScreen.exit() : FullScreen.enter();
+      });
+      document.addEventListener('fullscreenchange', FullScreen.sync);
+      document.addEventListener('webkitfullscreenchange', FullScreen.sync);
+      FullScreen.sync();
+    },
+  };
+
   function fitStage() {
     const w = window.innerWidth, h = window.innerHeight;
     const s = Math.min(w / 1920, h / 1080);
@@ -334,6 +406,8 @@
     hideBanner(true);
     hideBrandBanner();
     hideDiscovery();
+    hideTimeUp();
+    hideRoundSplash();
     stopConfetti();
     state.ended = true;
     state.phase = 'idle';
@@ -343,7 +417,7 @@
   function goInstructions() {
     clearAllTimers();
     show('instructions');
-    timers.instructions = setTimeout(goWelcome, CONFIG.INSTRUCTIONS_IDLE_MS);
+    if (CONFIG.INSTRUCTIONS_IDLE_MS > 0) timers.instructions = setTimeout(goWelcome, CONFIG.INSTRUCTIONS_IDLE_MS);
   }
 
   /* -------------------------------------------------------------------
@@ -367,7 +441,7 @@
   /* -------------------------------------------------------------------
      9. RENDERING
      ------------------------------------------------------------------- */
-  /* Welcome screen v2: glossy, popping hexagon hive (6 sectors around "6 BUSINESSES · ONE FAMILY") */
+  /* Welcome screen v2: glossy, popping hexagon hive (6 sectors around "6 BUSINESS SECTORS") */
   // rounded pointy-top hexagon as a CSS clip-path, sized in stage pixels
   function hexPath(w, h, inset, radius) {
     const cx = w / 2, cy = h / 2, r = h / 2 - inset;
@@ -391,7 +465,7 @@
     tourism:              { c1: '#2DCBD1', c2: '#067D89', glow: 'rgba(40,210,220,.55)' },
   };
   // sizes: W = sector hexagon width, R = distance from the centre, CW = centre hexagon width
-  function buildHive(hive = el.honeycomb, W = 262, R = 300, CW = 300) {
+  function buildHive(hive = el.honeycomb, W = 262, R = 336, CW = 272) {
     const H = Math.round(W * 2 / Math.sqrt(3));
     const small = W < 200;
     const hex = (cls, x, y, w, h, i, vars, inner) => {
@@ -411,12 +485,14 @@
     });
     const CH = Math.round(CW * 2 / Math.sqrt(3));
     hex('center', 0, 0, CW, CH, 6, '',
-      `<span class="num">6</span><span class="big">BUSINESSES</span><span class="small">ONE FAMILY</span>`
+      `<span class="num">6</span><span class="big">BUSINESS</span><span class="small">SECTORS</span>`
       + `<svg viewBox="0 0 130 26"><path d="M0 6 C 30 2, 50 6, 65 22 C 80 6, 100 2, 130 4 C 100 8, 84 12, 65 26 C 46 12, 30 8, 0 6 Z" fill="#F58A1F"/></svg>`);
   }
   function renderWelcomeHoneycomb() {
+    renderRewards();
     buildHive();                                                            // start screen
-    buildHive(document.getElementById('tutorial-hive'), 150, 172, 172);    // How to Play (smaller copy)
+    const tutHive = document.getElementById('tutorial-hive');            // (removed from How to Play)
+    if (tutHive) buildHive(tutHive, 150, 172, 172);
     const secs = document.getElementById('wl-seconds');
     if (secs) secs.textContent = CONFIG.GAME_SECONDS;
     document.querySelectorAll('[data-seconds]').forEach((n) => { n.textContent = CONFIG.GAME_SECONDS; });
@@ -552,7 +628,7 @@
     el.timerValue.textContent = secs;
     el.timerLabel.textContent = 'sec';
     el.timer.classList.remove('preview');
-    const frac = Math.min(1, Math.max(0, state.timeLeftMs) / (CONFIG.GAME_SECONDS * 1000));
+    const frac = Math.min(1, Math.max(0, state.timeLeftMs) / (state.roundMs || CONFIG.GAME_SECONDS * 1000));
     el.timerRing.style.strokeDashoffset = (RING_LEN * (1 - frac)).toFixed(2);
     el.timer.classList.toggle('warn', secs <= CONFIG.WARN_FROM_SECONDS && secs > CONFIG.TICK_FROM_SECONDS);
     el.timer.classList.toggle('danger', secs <= CONFIG.TICK_FROM_SECONDS);
@@ -563,6 +639,13 @@
       t.classList.toggle('warn', secs <= CONFIG.WARN_FROM_SECONDS && secs > CONFIG.TICK_FROM_SECONDS);
       t.classList.toggle('danger', secs <= CONFIG.TICK_FROM_SECONDS);
     });
+    // brand screen: big timer bar – drains and shifts green → yellow → orange → red
+    if (el.tb.root) {
+      el.tb.fill.style.width = `${(frac * 100).toFixed(2)}%`;
+      el.tb.secs.textContent = secs;
+      const stage = frac > 0.5 ? 'ok' : frac > 0.28 ? 'mid' : frac > 0.12 ? 'low' : 'end';
+      if (el.tb.root.dataset.stage !== stage) el.tb.root.dataset.stage = stage;
+    }
     if (secs !== state.lastWholeSecond) {
       if (secs <= CONFIG.TICK_FROM_SECONDS && secs > 0 && state.lastWholeSecond !== null && secs < state.lastWholeSecond) {
         Sound.play('tick', 0.7);
@@ -593,7 +676,9 @@
       if (state.timeLeftMs <= 0) {
         state.timeLeftMs = 0;
         renderTimer();
-        if (state.screen === 'game') finishGame('timeup'); else endRound('timeup');
+        if (state.screen === 'game') finishGame('timeup');
+        else if (state.screen === 'brand') roundTimeUp();
+        else endRound('timeup');
         return;
       }
       renderTimer();
@@ -605,13 +690,21 @@
      ------------------------------------------------------------------- */
   const sectorDone = (id) => leftIn(id).length === 0;
   // the round's businesses: the player's pick + the next ones in order, BUSINESSES_PER_ROUND in total
-  const nextOpenSector = () => (state.plan || []).find((id) => !sectorDone(id));
+  const nextOpenSector = () => (state.plan || [])[(state.roundIdx || 0) + 1];
   const roundTarget = () => (state.plan || []).reduce((n, id) => n + brandsOf(id).length, 0);
   const bizDone = () => (state.plan || []).filter(sectorDone).length;
   function makePlan(firstId) {
     // the businesses that follow the player's pick are drawn at random every game
     const rest = shuffle(SECTORS.map((x) => x.id).filter((id) => id !== firstId));
     return [firstId, ...rest].slice(0, CONFIG.BUSINESSES_PER_ROUND);
+  }
+  // automatic draw: the "always" businesses + random others, then the order is shuffled too
+  function makeAutoPlan() {
+    // round 1: Financial Services OR F & B · rounds 2–3: two of the remaining sectors
+    const pool = CONFIG.FIRST_ROUND_POOL.filter((id) => sectorById[id]);
+    const first = pool.length ? shuffle(pool)[0] : null;
+    const others = shuffle(SECTORS.map((x) => x.id).filter((id) => !pool.includes(id)));
+    return [first, ...others].filter(Boolean).slice(0, CONFIG.BUSINESSES_PER_ROUND);
   }
   // shuffle, but never repeat the previous arrangement (so positions can't be memorised)
   const lastOrder = { cats: '', brands: '' };
@@ -635,7 +728,7 @@
     document.querySelectorAll('[data-stats]').forEach((node) => {
       node.innerHTML = target
         ? `<b>${n}</b>/${target} brands matched · <b>${state.firstTry || 0}</b> first try`
-        : `Pick your first business to begin`;
+        : `Shuffling your businesses…`;
     });
     el.cat.pips.forEach((p) => [...p.children].forEach((pip, i) => pip.classList.toggle('on', i < done)));
   }
@@ -649,11 +742,15 @@
       return `<button class="cg-card${done ? ' is-done' : ''}" type="button" data-cat="${s.id}"
           style="--i:${i};--c1:${c.c1};--c2:${c.c2};--glow:${c.glow}" aria-label="${esc(s.name)}, ${got} of ${total} brands matched">
           <span class="cg-face">
+            ${s.art ? `<img class="cg-art" src="${s.art}" alt="" onerror="this.remove()">` : ''}
             <span class="cg-icon"><img src="${s.icon}" alt=""></span>
-            <span class="cg-name">${esc(s.name)}</span>
-            <span class="cg-count">${got}/${total}</span>
+            <span class="cg-text">
+              <span class="cg-name">${esc(s.name)}</span>
+              <span class="cg-count">${total} ${total === 1 ? 'brand' : 'brands'}</span>
+            </span>
           </span>
           <span class="cg-done" aria-hidden="true">✓</span>
+          <span class="cg-order" aria-hidden="true"></span>
         </button>`;
     }).join('');
     updateCategoryProgress();
@@ -681,24 +778,67 @@
     hideBanner(true);
     hideBrandBanner();
     hideDiscovery();
+    hideTimeUp();
     stopConfetti();
     state.roundNo++;
     loadLogos(true);                                  // retry any logo that failed earlier (e.g. Wi-Fi came back)
     Object.assign(state, {
-      phase: 'choose', currentSector: null, manualPicks: 0, auto: false, plan: [],
+      phase: 'choose', currentSector: null, manualPicks: 0, auto: false, plan: [], roundIdx: 0, roundMs: CONFIG.ROUND_SECONDS[0] * 1000,
       catOrder: freshShuffle(SECTORS, 'cats'),      // business cards: new positions every game
       brandOrder: freshShuffle(BRANDS, 'brands'),
       tiles: [], order: [], sectorIdx: 0,
       found: new Set(),
       wrongFlips: 0, firstTry: 0, missSince: 0, bonusFound: 0,
       busy: false, ended: false, paused: false, pendingFinish: false, pendingNext: false,
-      timeLeftMs: CONFIG.GAME_SECONDS * 1000, elapsedMs: 0, lastWholeSecond: null,
+      timeLeftMs: CONFIG.ROUND_SECONDS[0] * 1000, elapsedMs: 0, lastWholeSecond: null,
     });
+    hideRoundSplash();
     renderCategories();
-    setCategoryHint(categoryHint());
     renderTimer();
     show('category');
-    startTimer();
+    if (CONFIG.MANUAL_PICKS > 0) { setCategoryHint(categoryHint()); startTimer(); return; }
+    // automatic: shuffle the businesses for the player (clock starts when the first business opens)
+    state.plan = makeAutoPlan();
+    state.busy = true;
+    updateCategoryProgress();
+    setCategoryHint('<b>Shuffling</b> your <b>3 businesses</b>…');
+    clearTimer('pick');
+    timers.pick = setTimeout(runShuffle, 1500);       // let the cards pop in first
+  }
+
+  function runShuffle() {
+    const cards = [...el.cat.grid.querySelectorAll('.cg-card')];
+    const byId = (id) => el.cat.grid.querySelector(`[data-cat="${id}"]`);
+    const t0 = now();
+    let last = null;
+    const tick = () => {
+      const p = (now() - t0) / CONFIG.SHUFFLE_MS;
+      if (last) last.classList.remove('is-roll');
+      if (p >= 1) { reveal(0); return; }
+      let next; do { next = cards[Math.floor(Math.random() * cards.length)]; } while (next === last);
+      next.classList.add('is-roll'); last = next;
+      Sound.play('tap', 0.25);
+      timers.pick = setTimeout(tick, 70 + 260 * p * p);   // fast, then slowing down like a roulette
+    };
+    const reveal = (k) => {
+      if (k >= state.plan.length) {
+        cards.forEach((c) => { if (!state.plan.includes(c.dataset.cat)) c.classList.add('is-out'); });
+        const names = state.plan.map((id) => `<b>${esc(sectorById[id].name)}</b>`).join(' → ');
+        setCategoryHint(`Your businesses: ${names}`);
+        Sound.play('win', 0.4);
+        timers.pick = setTimeout(() => {
+          timers.pick = null;
+          beginRound(0);                                  // ROUND 1 splash → its clock starts at GO!
+        }, CONFIG.REVEAL_HOLD_MS);
+        return;
+      }
+      const card = byId(state.plan[k]);
+      card.querySelector('.cg-order').textContent = k + 1;
+      card.classList.add('is-chosen');
+      Sound.play('correct', 0.5);
+      timers.pick = setTimeout(() => reveal(k + 1), CONFIG.REVEAL_STEP_MS);
+    };
+    tick();
   }
 
   // back to the category screen (only while manual picks are left)
@@ -724,20 +864,56 @@
   }
 
   /* ---------- TAP A BRAND ---------- */
-  // business journey (this round only): done ✓ / now / still to come
+  // round tracker: 1 · 40s   2 · 30s   3 · 20s  (done ✓ / now / next)
   function renderPicks() {
-    const plan = state.plan.length ? state.plan : [state.currentSector];
-    const dots = plan.map((id) => {
-      const x = sectorById[id];
-      const cls = sectorDone(id) ? 'done' : id === state.currentSector ? 'now' : '';
-      return `<i class="${cls}" title="${esc(x.name)}"><img src="${x.icon}" alt=""></i>`;
-    }).join('');
-    const nowNo = Math.min(plan.length, bizDone() + (sectorDone(state.currentSector) ? 0 : 1));
-    const tail = nowNo < plan.length ? ' · the next one opens by itself' : ' · last one!';
-    el.br.picks.innerHTML = `${dots}<span>Business <b>${nowNo}</b> of ${plan.length}${tail}</span>`;
+    const k = state.roundIdx || 0;
+    el.br.picks.innerHTML = (state.plan.length ? state.plan : [state.currentSector]).map((id, i) => {
+      const cls = i < k ? 'done' : i === k ? 'now' : '';
+      const mark = i < k ? (sectorDone(id) ? '✓' : '✕') : i + 1;
+      return `<span class="br-round ${cls}${i < k && !sectorDone(id) ? ' missed' : ''}"><b>${mark}</b><em>${CONFIG.ROUND_SECONDS[i] || ''}s</em></span>`;
+    }).join('<i class="br-round-line"></i>');
+  }
+  // brand slots: one per brand of this business; found brands show their logo
+  function renderSlots(popId) {
+    const list = brandsOf(state.currentSector);
+    el.br.slots.innerHTML = list.map((b) => state.found.has(b.id)
+      ? `<span class="br-slot got${b.id === popId ? ' pop' : ''}">${brandMark(b)}</span>`
+      : '<span class="br-slot"><i>?</i></span>').join('');
+    el.br.slots.dataset.n = list.length;
   }
 
 
+
+
+  // 3-D pictures: cut away empty transparent space around the picture so it always sits centred
+  // (works when the game runs from a local server such as Live Server; otherwise the picture is used as is)
+  const trimmed = {};
+  const artMissing = new Set();
+  function trimArt(img) {
+    const src = img.getAttribute('src');
+    if (!src || img.dataset.trimmed === src) return;
+    if (trimmed[src]) { img.dataset.trimmed = trimmed[src]; img.src = trimmed[src]; return; }
+    try {
+      const w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) return;
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0);
+      const d = cx.getImageData(0, 0, w, h).data;
+      let x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) {
+        if (d[(y * w + x) * 4 + 3] > 12) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      if (x1 < 0 || (x0 < 4 && y0 < 4 && x1 > w - 6 && y1 > h - 6)) { trimmed[src] = src; img.dataset.trimmed = src; return; }
+      const out = document.createElement('canvas'); out.width = x1 - x0 + 2; out.height = y1 - y0 + 2;
+      out.getContext('2d').drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+      const url = out.toDataURL('image/png');
+      trimmed[src] = url; img.dataset.trimmed = url; img.src = url;
+    } catch (_) { /* opened as a file:// page – keep the picture as it is */ }
+  }
+  document.addEventListener('load', (e) => {
+    const t = e.target;
+    if (t && t.classList && (t.classList.contains('br-cat-art') || t.classList.contains('cg-art') || t.classList.contains('rs-art'))) trimArt(t);
+  }, true);
 
   function renderBrandSide() {
     const s = sectorById[state.currentSector];
@@ -747,7 +923,18 @@
     el.br.cat.style.cssText = `--c1:${c.c1};--c2:${c.c2};--glow:${c.glow}`;
     el.br.catIcon.src = s.icon;
     el.br.catName.textContent = s.name;
+    el.br.catName.classList.toggle('long', s.name.length > 12);   // e.g. Financial Services → a bit smaller so it fits on one line
+    el.br.cat.dataset.cat = s.id;                     // flat card colour (style.css)
+    const art = document.getElementById('br-cat-art');  // 3-D picture of the business (assets/sectors/3d/)
+    if (art) {
+      art.hidden = !s.art || artMissing.has(s.art);           // no picture file → the card just shows its colour
+      art.onerror = () => { artMissing.add(s.art); art.hidden = true; };
+      const want = s.art ? (trimmed[s.art] || s.art) : '';
+      if (want && art.getAttribute('src') !== want) art.src = want;
+    }
     el.br.catCount.textContent = `${total - left}/${total}`;
+    el.br.pill.textContent = `ROUND ${(state.roundIdx || 0) + 1} · FIND ITS BRANDS`;
+    renderSlots();
     el.br.find.innerHTML = left === 0 ? '<b>✓</b> All brands found!'
       : total === 1 ? 'Find the <b>1</b> brand'
       : left === total ? `Find all <b>${total}</b> brands` : `<b>${left}</b> more ${plural(left, 'brand', 'brands')} to find`;
@@ -755,9 +942,10 @@
   }
 
   function brandTile(b, i) {
-    const matched = state.found.has(b.id);
-    const old = matched && b.sector !== state.currentSector;
-    return `<button class="br-tile${matched ? ' is-matched' : ''}${old ? ' is-old' : ''}" type="button" data-brand="${b.id}" style="--i:${i}">
+    // Brands found in EARLIER rounds go back to their normal look, so players
+    // can't rule them out – only this round's matches keep the ✓.
+    const matched = state.found.has(b.id) && b.sector === state.currentSector;
+    return `<button class="br-tile${matched ? ' is-matched' : ''}" type="button" data-brand="${b.id}" style="--i:${i}">
         <span class="br-logo">${brandMark(b)}</span>
         <span class="br-name">${esc(b.name)}</span>
         <span class="br-check" aria-hidden="true">✓</span>
@@ -773,6 +961,71 @@
     el.br.grid.innerHTML = state.brandOrder.map(brandTile).join('');
     clearTimer('deal');
     timers.deal = setTimeout(() => { timers.deal = null; el.br.grid.classList.add('ready'); }, 900);
+  }
+
+  /* ---------- ROUNDS: each business has its own clock (40s → 30s → 20s) ---------- */
+  function beginRound(k) {
+    state.roundIdx = k;
+    const id = state.plan[k];
+    state.roundMs = (CONFIG.ROUND_SECONDS[k] || CONFIG.ROUND_SECONDS[CONFIG.ROUND_SECONDS.length - 1]) * 1000;
+    state.timeLeftMs = state.roundMs;
+    state.lastWholeSecond = null;
+    state.missSince = 0;
+    state.auto = true;
+    openBrands(id, k > 0);
+    renderTimer();
+    // splash, clock paused until GO!
+    state.paused = true;
+    state.busy = true;
+    const r = el.rs, sct = sectorById[id], c = HIVE[id];
+    r.card.style.cssText = `--c1:${c.c1};--c2:${c.c2};--glow:${c.glow}`;
+    r.no.textContent = k + 1;
+    r.icon.src = sct.icon;
+    r.name.textContent = sct.name;
+    r.card.dataset.cat = id;                                        // flat sector colour
+    const art = document.getElementById('rs-art');                  // the business's 3-D picture
+    if (art) {
+      art.hidden = !sct.art || artMissing.has(sct.art);
+      art.onerror = () => { artMissing.add(sct.art); art.hidden = true; };
+      const want = sct.art ? (trimmed[sct.art] || sct.art) : '';
+      if (want && art.getAttribute('src') !== want) art.src = want;
+    }
+    r.secs.textContent = state.roundMs / 1000;
+    r.root.hidden = false;
+    r.card.style.animation = 'none'; reflow(r.card); r.card.style.animation = '';
+    Sound.play('tap', 0.6);
+    setBrandHint(`Round <b>${k + 1}</b>: <b>${esc(sct.name)}</b> · <b>tap</b> its ${plural(brandsOf(id).length, 'brand', 'brands')}!`);
+    clearTimer('intro');
+    timers.intro = setTimeout(() => {
+      timers.intro = null;
+      r.root.hidden = true;
+      if (state.ended) return;
+      state.paused = false;
+      state.busy = false;
+      state.lastFrame = now();
+      if (!timers.game) startTimer();
+    }, CONFIG.ROUND_SPLASH_MS);
+  }
+  function hideRoundSplash() { if (el.rs.root) el.rs.root.hidden = true; }
+
+  // the round clock hit 0 → next round (missed brands are shown at the end), or the end of the game
+  function roundTimeUp() {
+    if (state.ended) return;
+    const next = nextOpenSector();
+    if (!next) { endRound('timeup'); return; }
+    state.paused = true;
+    state.busy = true;
+    Sound.play('timeup', 0.7);
+    const s = sectorById[state.currentSector];
+    const missed = leftIn(s.id).length;
+    showBrandBanner({ kicker: "TIME'S UP", title: s.name,
+      sub: `${missed} ${plural(missed, 'brand', 'brands')} still to discover · next round!`, sectorId: s.id });
+    clearTimer('intro');
+    timers.intro = setTimeout(() => {
+      timers.intro = null;
+      hideBrandBanner();
+      if (!state.ended) beginRound((state.roundIdx || 0) + 1);
+    }, CONFIG.BANNER_MS);
   }
 
   function openBrands(sectorId, animateSwap = false) {
@@ -791,7 +1044,10 @@
     if (state.busy || state.ended || state.phase !== 'brand') return;
     const b = BRANDS.find((x) => x.id === brandId);
     const tile = el.br.grid.querySelector(`[data-brand="${brandId}"]`);
-    if (!b || !tile || state.found.has(b.id)) return;
+    if (!b || !tile) return;
+    // already matched THIS round → ignore. A brand from an earlier round is a
+    // normal tile again: tapping it is a wrong answer (−5 s), like any other.
+    if (state.found.has(b.id) && b.sector === state.currentSector) return;
 
     if (b.sector === state.currentSector) {          // ✓ correct
       state.found.add(b.id);
@@ -805,7 +1061,10 @@
       plus.className = 'br-plus'; plus.textContent = first ? 'First try!' : '+1';
       tile.appendChild(plus);
       el.br.catCount.classList.remove('bump'); reflow(el.br.catCount); el.br.catCount.classList.add('bump');
+      const art = document.getElementById('br-cat-art');          // the business's 3-D picture swings for joy
+      if (art) { art.classList.remove('swing'); reflow(art); art.classList.add('swing'); }
       renderBrandSide();
+      renderSlots(b.id);
       updateCategoryProgress();
       // every correct brand → Discovery pop-up about that BRAND (clock paused while it is open)
       setBrandHint(`<b>✓ ${esc(b.name)}</b> is part of <b>${esc(sectorById[b.sector].name)}</b>!`);
@@ -819,7 +1078,16 @@
       Sound.play('wrong', 0.7);
       tile.querySelector('.br-tag').textContent = `That's ${sectorById[b.sector].name}`;
       tile.classList.remove('is-wrong'); reflow(tile); tile.classList.add('is-wrong');
-      setBrandHint(`Not quite! <b>${esc(b.name)}</b> belongs to <b>${esc(sectorById[b.sector].name)}</b>. Try another brand.`);
+      const pen = CONFIG.WRONG_PENALTY_S;
+      if (pen > 0) {
+        state.timeLeftMs = Math.max(0, state.timeLeftMs - pen * 1000);
+        renderTimer();
+        const m = el.tb.minus, bar = el.tb.root;
+        m.textContent = `−${pen}s`;
+        m.classList.remove('show'); bar.classList.remove('hit'); reflow(m);
+        m.classList.add('show'); bar.classList.add('hit');
+      }
+      setBrandHint(`Not quite! <b>${esc(b.name)}</b> belongs to <b>${esc(sectorById[b.sector].name)}</b>${pen > 0 ? ` · <b>−${pen} sec</b>` : ''}. Try another brand.`);
       clearTimer('wrong');
       timers.wrong = setTimeout(() => { timers.wrong = null; tile.classList.remove('is-wrong'); }, CONFIG.WRONG_SHOW_TAP_MS);
     }
@@ -839,9 +1107,10 @@
     d.part.textContent = `${got} of ${total} found`;
     d.first.hidden = !first;
     const next = nextOpenSector();
-    d.nextLabel.textContent = !sectorDone(s.id) ? 'NEXT BRAND'
-      : !next ? 'MEET THE ONE YOMA FAMILY'
-      : picksLeft() > 0 ? 'CHOOSE NEXT BUSINESS' : `NEXT: ${sectorById[next].name.toUpperCase()}`;
+    d.nextLabel.textContent = !sectorDone(s.id) ? 'Next brand'
+      : !next ? 'Meet the ONE YOMA Family'
+      : picksLeft() > 0 ? 'Choose next business' : `Next: ${sectorById[next].name}`;
+    d.card.dataset.cat = s.id;                                     // sector colour for the pill
     d.card.classList.remove('out');
     d.root.hidden = false;
     d.card.style.animation = 'none'; reflow(d.card); d.card.style.animation = '';
@@ -888,9 +1157,7 @@
       const next = nextOpenSector();
       if (!next) { endRound('done'); return; }                           // all 10 → meet the family
       if (picksLeft() > 0) { goCategory(); return; }                     // only if MANUAL_PICKS > 1
-      state.auto = true;
-      openBrands(next, true);                                            // straight into the next business
-      setBrandHint(`Next business: <b>${esc(sectorById[next].name)}</b> · <b>tap</b> its ${plural(brandsOf(next).length, 'brand', 'brands')}.`);
+      beginRound((state.roundIdx || 0) + 1);                             // next round: splash, then its own clock
     }, 280);
   }
 
@@ -947,14 +1214,72 @@
     ['game', 'pick', 'flip', 'wrong', 'intro'].forEach(clearTimer);
     const timeUp = reason === 'timeup';
     const onBrand = state.screen === 'brand';
+    // ANY brand of this game left unfound (even one, in any round) → the "Try again" pop-up
+    const anyMissed = (state.plan || []).some((id) => leftIn(id).length > 0);
+    if (onBrand && (timeUp || anyMissed)) {
+      Sound.play('timeup', 0.8);
+      hideBrandBanner();
+      hideDiscovery();
+      setBrandHint(timeUp ? "<b>Time's up!</b>" : '<b>Game over!</b>');
+      showTimeUp(timeUp);
+      return;
+    }
     if (timeUp) {
       Sound.play('timeup', 0.8);
       hideBrandBanner();
-      (onBrand ? setBrandHint : setCategoryHint)("<b>Time's up!</b> Let's meet the ONE YOMA family.");
+      setCategoryHint("<b>Time's up!</b> Let's meet the ONE YOMA family.");
     } else {
       Sound.play('win', 0.8);                         // the last Discovery pop-up already celebrated – go straight on
     }
     timers.timeup = setTimeout(() => { timers.timeup = null; hideBrandBanner(); showRecap(timeUp); }, timeUp ? 1600 : 400);
+  }
+
+  /* ---------- TIME'S UP pop-up ---------- */
+  function showTimeUp(timeUp = true) {
+    const t = el.tu;
+    document.getElementById('tu-pill').textContent = timeUp ? "TIME'S UP" : 'GAME OVER';
+    const brands = (state.plan || []).flatMap((id) => brandsOf(id));
+    const found = brands.filter((b) => state.found.has(b.id)).length;
+    const missed = brands.filter((b) => !state.found.has(b.id));
+    t.found.textContent = found;
+    t.total.textContent = brands.length;
+    // headline reacts to how close the player was
+    const n = missed.length, share = brands.length ? found / brands.length : 0;
+    if (n === 1)           { t.title.textContent = 'So close!';     t.sub.textContent = 'Just 1 brand away from finding them all.'; }
+    else if (share >= 0.5) { t.title.textContent = 'Almost there!'; t.sub.textContent = `Only ${n} brands slipped away this time.`; }
+    else                   { t.title.textContent = 'Nice try!';     t.sub.textContent = 'The ONE YOMA family is bigger than you think!'; }
+    // title so far + the challenge
+    const tier = TIERS[evaluateTier(state.firstTry || 0, brands.length)];
+    t.tier.innerHTML = `On track for <b>${tier.icon} ${esc(tier.label)}</b>`;
+    t.hype.innerHTML = tier === TIERS.insider ? 'Play again and find <b>every</b> brand!'
+      : `Play again to become <b>${TIERS.insider.icon} ${esc(TIERS.insider.label)}</b>!`;
+    t.missed.innerHTML = missed.map((b) => `
+      <div class="tz-brand"><span class="tz-logo">${brandMark(b)}</span><span class="tz-name">${esc(b.name)}</span></div>`).join('');
+    t.missed.dataset.count = missed.length;                       // fewer brands → bigger tiles (style.css)
+    t.fill.style.width = '0%';
+    t.root.hidden = false;
+    t.card.style.animation = 'none'; reflow(t.card); t.card.style.animation = '';
+    requestAnimationFrame(() => { t.fill.style.width = `${brands.length ? (found / brands.length) * 100 : 0}%`; });
+    state.timeUpOpen = true;
+    state.popupOpenedAt = now();
+    const end = now() + CONFIG.TIMEUP_POPUP_MS;
+    t.secs.textContent = Math.ceil(CONFIG.TIMEUP_POPUP_MS / 1000);
+    clearTimer('timeup');
+    timers.timeup = setInterval(() => {
+      const left = end - now();
+      t.secs.textContent = Math.max(0, Math.ceil(left / 1000));
+      if (left <= 0) closeTimeUp();
+    }, 200);
+  }
+  function hideTimeUp() {
+    clearTimer('timeup');
+    state.timeUpOpen = false;
+    if (el.tu.root) el.tu.root.hidden = true;
+  }
+  function closeTimeUp() {
+    if (!state.timeUpOpen) return;
+    hideTimeUp();
+    showRecap(true);
   }
 
   /* -------------------------------------------------------------------
@@ -1289,6 +1614,8 @@
     timers.recap = setTimeout(() => { timers.recap = null; goResult(); }, CONFIG.RECAP_MS);
   }
 
+
+
   function goResult() {
     if (state.screen !== 'recap') return;
     clearTimer('recap');
@@ -1304,16 +1631,30 @@
     const r = el.result;
 
     el.screens.result.dataset.tier = tierId;
-    r.eyebrow.textContent = `${tier.icon} ${tier.label}${timeUp ? " · time's up" : ''}`;
-    r.title.textContent = tier.title;
+    r.eyebrow.textContent = tier.label;
+    // headline with its last words in orange, e.g. "Every match is a new <em>discovery!</em>"
+    const acc = tier.accent && tier.title.endsWith(tier.accent) ? tier.accent : '';
+    r.title.innerHTML = acc ? `${esc(tier.title.slice(0, -acc.length))}<em>${esc(acc)}</em>` : esc(tier.title);
+    // medal picture for the title (Discoverer falls back to the Navigator medal if its file is missing)
+    const medal = $('result-medal-img');
+    if (medal) {
+      medal.hidden = false;
+      medal.onerror = () => {
+        if (!medal.dataset.fallback && tierId === 'discoverer') { medal.dataset.fallback = '1'; medal.src = TIERS.navigator.medal; }
+        else medal.hidden = true;
+      };
+      delete medal.dataset.fallback;
+      medal.src = tier.medal;
+      medal.classList.remove('pop'); reflow(medal); medal.classList.add('pop');
+    }
     r.message.textContent = tierMessage(tierId, found, state.firstTry || 0, target);
     $('result-total').textContent = target;
     r.icon.textContent = tier.icon;
     r.score.textContent = found;
     r.misses.textContent = wrong;
     r.time.textContent = (Math.min(state.elapsedMs, 999000) / 1000).toFixed(1);
-    r.timeLabel.textContent = timeUp ? "Time's up" : 'Completion time';
-    r.prize.textContent = tier.prize;
+    r.timeLabel.textContent = timeUp ? "Time's up" : 'Time';
+    r.prize.textContent = `ONE YOMA ${tier.prize}`;
     r.tier.textContent = `${tier.label.toUpperCase()} · ${found}/${target} · ${wrong} MISS${wrong === 1 ? '' : 'ES'}`;
     const d = new Date();
     r.stamp.textContent = `GAME #${String(state.roundNo).padStart(3, '0')} · ${d.toTimeString().slice(0, 8)}`;
@@ -1396,6 +1737,7 @@
           if (CONFIG.SOUND) Sound.play('tap');
           break;
         }
+        if (target.closest('#btn-fullscreen')) break;  // handled by its own click listener (see FullScreen)
         if (target.closest('#btn-start')) { press('#btn-start'); Sound.play('tap'); goInstructions(); }
         break;
 
@@ -1405,11 +1747,17 @@
 
       case 'category': {
         const card = target.closest('[data-cat]');
-        if (card) selectCategory(card.dataset.cat);
+        if (card && CONFIG.MANUAL_PICKS > 0) selectCategory(card.dataset.cat);
         break;
       }
 
       case 'brand': {
+        if (state.timeUpOpen) {                       // Time's up pop-up: TRY AGAIN or see the result
+          if (t - state.popupOpenedAt < CONFIG.DISCOVERY_MIN_MS) return;
+          if (target.closest('#tu-retry')) { press('#tu-retry'); Sound.play('tap'); hideTimeUp(); startRound(); return; }
+          if (target.closest('#tu-next'))  { press('#tu-next');  Sound.play('tap'); closeTimeUp(); }
+          return;
+        }
         if (state.discoveryOpen) {                    // NEXT BRAND, or a tap anywhere once it has been read a moment
           if (t - state.popupOpenedAt < CONFIG.DISCOVERY_MIN_MS) return;
           if (target.closest('#dc-next')) press('#dc-next');
@@ -1454,13 +1802,46 @@
   /* -------------------------------------------------------------------
      16. BOOT
      ------------------------------------------------------------------- */
-  // Check every brand logo: link first, then local file, otherwise the brand keeps its monogram.
+  // Brand logos: the LOCAL file first (assets/logos/brands/<id>.png / .webp / .jpg / .svg).
+  // Internet links are only tried when CONFIG.ONLINE_LOGOS is true. No file → the brand shows its letters.
+  const LOCAL_LOGO_DIR = 'assets/logos/brands/';
+  const LOCAL_LOGO_TYPES = ['png', 'webp', 'jpg', 'jpeg', 'svg'];
+  // Cut the empty white / transparent margin off a logo so every logo fills its box the same way
+  // (big margins made Yoma Bank and Yoma Fleet look tiny). Needs a local server such as Live Server;
+  // opened straight from the folder the logo is used as it is.
+  function trimLogo(img) {
+    try {
+      const w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) return '';
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0);
+      const d = cx.getImageData(0, 0, w, h).data;
+      const ink = (i) => d[i + 3] > 24 && !(d[i] > 236 && d[i + 1] > 236 && d[i + 2] > 236);   // not white, not see-through
+      let x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        if (ink((y * w + x) * 4)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      if (x1 < 0) return '';
+      const m = Math.round(Math.max(x1 - x0, y1 - y0) * 0.04);            // keep a thin breathing space
+      x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(w - 1, x1 + m); y1 = Math.min(h - 1, y1 + m);
+      if (x0 === 0 && y0 === 0 && x1 === w - 1 && y1 === h - 1) return '';
+      const out = document.createElement('canvas'); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+      out.getContext('2d').drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+      return out.toDataURL('image/png');
+    } catch (_) { return ''; }
+  }
+
   function loadLogo(b, done) {
     b.logoReady = false;
     b.logoSrc = '';
     b.logoLoading = true;
     const c = logoCfg(b.id);
-    const sources = [c.url, ...(c.fallbacks || []), b.logo].filter(Boolean);
+    // 1st: the exact file named in BRANDS (logo: '…'); then <brand-id>.png/.webp/.jpg/.svg as a backup
+    const local = [b.logo, ...LOCAL_LOGO_TYPES.map((ext) => `${LOCAL_LOGO_DIR}${b.id}.${ext}`)]
+      .filter(Boolean).map((f) => encodeURI(f));          // file names may contain spaces
+    const studioUrl = (logoOverrides[b.id] || {}).url;          // a link typed in the Logo Studio
+    const online = CONFIG.ONLINE_LOGOS ? [c.url, ...(c.fallbacks || [])] : (studioUrl ? [studioUrl] : []);
+    const sources = [...local, ...online].filter(Boolean);
     const finish = () => { b.logoLoading = false; refreshBrandLogo(b); if (done) done(); };
     const tryNext = (i) => {
       if (i >= sources.length) { finish(); return; }
@@ -1474,7 +1855,7 @@
         clearTimeout(t);
         const isSvg = /\.svg(\?|#|$)/i.test(sources[i]);   // SVG logos may report no natural size
         if (isSvg || (img.naturalWidth >= LOGO_MIN_PX && img.naturalHeight >= LOGO_MIN_PX * 0.5)) {
-          settled = true; b.logoSrc = sources[i]; b.logoReady = true; finish();
+          settled = true; b.logoSrc = trimLogo(img) || sources[i]; b.logoReady = true; finish();
         } else fail();
       };
       img.onerror = () => { clearTimeout(t); fail(); };
@@ -1518,7 +1899,7 @@
       const c = logoCfg(b.id);
       const inner = b.logoReady
         ? logoFrame(b, b.logoSrc)
-        : `<span class="logo-frame studio-missing" style="${logoFrameStyle(c)}"><span>${c.url ? 'Logo not loading<br>(offline or bad link)' : 'No logo link yet'}<br><b>${esc(b.mono)}</b></span></span>`;
+        : `<span class="logo-frame studio-missing" style="${logoFrameStyle(c)}"><span>No logo file yet<br><small>assets/logos/brands/${esc(b.id)}.png</small><br><b>${esc(b.mono)}</b></span></span>`;
       return `<div class="studio-tile"><span class="brand-mark">${inner}</span><span class="brand-name">${esc(b.name)}</span></div>`;
     }
 
@@ -1691,6 +2072,7 @@
     el.cat.timers.forEach((t) => { t.querySelector('.cg-ring-fg').style.strokeDasharray = CG_RING_LEN.toFixed(2); });
     fitStage();
     window.addEventListener('resize', fitStage);
+    FullScreen.init();
     document.addEventListener('pointerdown', onPointerDown, { passive: true });
 
     // Kiosk hardening

@@ -28,22 +28,11 @@
 
       <div class="wl-left">
         <div class="wl-logos wl-rise" style="--d:.05s">
-          <div class="wl-logos-row">
-            <img class="ysh" src="assets/logos/yoma-strategic-holdings.png" alt="Yoma Strategic Holdings">
-            <i class="sep"></i>
-            <img class="fmi" src="assets/logos/fmi.png" alt="FMI, part of the Yoma Group">
-          </div>
-          <div class="wl-logos-group">YOMA GROUP</div>
+          <img class="wl-grouplogo" src="assets/logos/yoma-group-light.png" alt="Yoma Strategic Holdings · FMI – Yoma Group">
         </div>
 
-        <svg class="wl-wing wl-rise" style="--d:.15s" viewBox="0 0 380 72" aria-hidden="true">
-          <defs><linearGradient id="wingGrad" x1="0" x2="1"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#F07400"/></linearGradient></defs>
-          <path d="M0 34 C 80 8, 150 18, 190 62 C 230 18, 300 4, 380 14 C 300 24, 236 44, 190 72 C 140 44, 80 26, 0 34 Z" fill="url(#wingGrad)"/>
-        </svg>
         <h1 class="wl-title wl-rise" style="--d:.2s"><span class="one">ONE</span> <span class="yoma">YOMA</span></h1>
-        <p class="wl-kicker wl-rise" style="--d:.28s"><i></i>DISCOVER OUR SIX BUSINESSES<i></i></p>
         <h2 class="wl-sub wl-rise" style="--d:.34s">Match &amp; Discover</h2>
-        <p class="wl-tag wl-rise" style="--d:.4s">Different Businesses. <strong>ONE YOMA.</strong></p>
 
         <button id="btn-start" class="wl-start wl-rise" style="--d:.5s" type="button">
           <span>START GAME</span>
@@ -52,7 +41,7 @@
 
         <div class="wl-chips wl-rise" style="--d:.6s">
           <span class="wl-chip"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.6" fill="currentColor"/></svg><span><b data-brandcount>11</b> brands</span></span>
-          <span class="wl-chip"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5 M3 17.5l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>6 businesses</span>
+          <span class="wl-chip"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5 M3 17.5l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>6 sectors</span>
           <span class="wl-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5v4l2.6 1.8M9.5 2.8h5M19 5.5l1.6 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b id="wl-seconds">90</b> seconds</span></span>
         </div>
       </div>
@@ -62,6 +51,11 @@
         <div class="wl-hive" id="welcome-honeycomb"></div>
       </div>
 
+      <button id="btn-fullscreen" class="fs-btn" type="button" aria-label="Full screen">
+        <svg class="fs-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="fs-label">Full screen</span>
+      </button>
       <button class="sound-btn wl-sound" type="button" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </section>
 
@@ -73,65 +67,47 @@
         <span class="wl-tri t2"></span><span class="wl-tri t3"></span><span class="wl-tri t4"></span><span class="ht-swoosh-l"></span>
       </div>
 
-      <!-- left: brand block + mini hive -->
-      <div class="ht-left">
-        <div class="ht-logos ht-rise" style="--d:.05s">
-          <div class="ht-logos-row">
-            <img class="ysh" src="assets/logos/yoma-strategic-holdings.png" alt="Yoma Strategic Holdings">
-            <img class="fmi" src="assets/logos/fmi.png" alt="FMI, part of the Yoma Group">
-          </div>
-          <div class="ht-logos-group">YOMA GROUP</div>
-        </div>
-        <svg class="ht-wing ht-rise" style="--d:.12s" viewBox="0 0 380 72" aria-hidden="true">
-          <defs><linearGradient id="htWing" x1="0" x2="1"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#F07400"/></linearGradient></defs>
-          <path d="M0 34 C 80 8, 150 18, 190 62 C 230 18, 300 4, 380 14 C 300 24, 236 44, 190 72 C 140 44, 80 26, 0 34 Z" fill="url(#htWing)"/>
-        </svg>
-        <h2 class="ht-title ht-rise" style="--d:.16s"><span class="one">ONE</span> <span class="yoma">YOMA</span></h2>
-        <p class="ht-sub ht-rise" style="--d:.22s">Match &amp; Discover</p>
-        <p class="ht-tag ht-rise" style="--d:.28s">Explore our businesses and brands across the Yoma Group.</p>
-        <div class="ht-hive-wrap" aria-hidden="true">
-          <div class="wl-orbit sm"><span class="ring"></span><span class="comet"></span></div>
-          <div class="wl-hive hive-sm" id="tutorial-hive"></div>
-        </div>
-      </div>
+      <!-- Yoma Group logo, top-left (same as the start screen) -->
+      <img class="ht-grouplogo" src="assets/logos/yoma-group-light.png" alt="Yoma Strategic Holdings · FMI – Yoma Group">
 
-      <!-- right: tutorial -->
+      <!-- tutorial: the 3 steps are the hero -->
       <div class="ht-right">
         <div class="ht-head ht-rise" style="--d:.1s"><i></i><h2>HOW TO PLAY</h2><i></i></div>
+        <p class="ht-lead ht-rise" style="--d:.18s">3 quick steps · <b data-seconds>90</b> seconds · match on the <b>first try</b>!</p>
 
         <ol class="ht-steps">
           <li class="ht-step" style="--i:0">
-            <span class="ht-tab">STEP 1</span>
-            <svg class="ht-ic ic-tap" viewBox="0 0 96 96" aria-hidden="true">
+            <span class="ht-num"><small>STEP</small><b>1</b></span>
+            <span class="ht-icwrap"><svg class="ht-ic ic-tap" viewBox="0 0 96 96" aria-hidden="true">
               <g class="rays" stroke="#F58A1F" stroke-width="5" stroke-linecap="round"><path d="M40 6v9M22 14l6 7M58 14l-6 7M14 30h9M66 30h-9"/></g>
               <path class="hand" d="M36 64V30a6 6 0 0 1 12 0v22m0-6a6 6 0 0 1 12 0v6m0-3a6 6 0 0 1 12 0v5m0-1a6 6 0 0 1 12 0v13c0 14-9 24-23 24h-6c-8 0-13-3-18-9L22 72a6 6 0 0 1 9-8l5 5" fill="#EAF2FF" stroke="#0A2A5E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-            </svg>
-            <h3>Pick a business</h3>
-            <p>Choose where to start. The rest follow automatically.</p>
+            </svg></span>
+            <h3>Get 3 business sectors</h3>
+            <p>Shuffled at random for you. Then find their brands.</p>
           </li>
-          <li class="ht-arrow" aria-hidden="true"><span>»</span></li>
+          <li class="ht-arrow" aria-hidden="true"><span class="ht-flow"><i></i><i></i><i></i></span></li>
           <li class="ht-step" style="--i:1">
-            <span class="ht-tab">STEP 2</span>
-            <svg class="ht-ic ic-layers" viewBox="0 0 96 96" aria-hidden="true">
+            <span class="ht-num"><small>STEP</small><b>2</b></span>
+            <span class="ht-icwrap"><svg class="ht-ic ic-layers" viewBox="0 0 96 96" aria-hidden="true">
               <path class="l3" d="M48 56 86 72 48 88 10 72z" fill="#FFE2C2" stroke="#F58A1F" stroke-width="5" stroke-linejoin="round"/>
               <path class="l2" d="M48 38 86 54 48 70 10 54z" fill="#FFF1E2" stroke="#F58A1F" stroke-width="5" stroke-linejoin="round"/>
               <path class="l1" d="M48 10 86 26 48 42 10 26z" fill="#EAF2FF" stroke="#0A2A5E" stroke-width="5" stroke-linejoin="round"/>
-            </svg>
+            </svg></span>
             <h3>Tap its brands</h3>
-            <p>Some businesses have <span style="white-space:nowrap">2–4 brands</span>. Find them all.</p>
+            <p>Some business sectors have <span style="white-space:nowrap">2–3 brands</span>. Find them all.</p>
           </li>
-          <li class="ht-arrow" aria-hidden="true"><span>»</span></li>
+          <li class="ht-arrow" aria-hidden="true"><span class="ht-flow"><i></i><i></i><i></i></span></li>
           <li class="ht-step" style="--i:2">
-            <span class="ht-tab">STEP 3</span>
-            <svg class="ht-ic ic-watch" viewBox="0 0 96 96" aria-hidden="true">
+            <span class="ht-num"><small>STEP</small><b>3</b></span>
+            <span class="ht-icwrap"><svg class="ht-ic ic-watch" viewBox="0 0 96 96" aria-hidden="true">
               <rect x="40" y="2" width="16" height="9" rx="3" fill="#F58A1F"/>
               <path d="M74 18l7 7M22 18l-7 7" stroke="#0A2A5E" stroke-width="5" stroke-linecap="round"/>
               <circle cx="48" cy="54" r="36" fill="#fff" stroke="#0A2A5E" stroke-width="7"/>
               <circle class="sweep" cx="48" cy="54" r="29" fill="none" stroke="#F58A1F" stroke-width="5" stroke-dasharray="182" stroke-dashoffset="40" stroke-linecap="round" transform="rotate(-90 48 54)"/>
               <text x="48" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#F58A1F" font-family="Segoe UI, Arial, sans-serif" data-seconds>90</text>
-            </svg>
-            <h3>Finish 3</h3>
-            <p>Complete 3 businesses before the <span data-seconds>90</span> seconds run out.</p>
+            </svg></span>
+            <h3>Beat the clock</h3>
+            <p>40s, 30s, then 20s. Wrong taps cost <b>5 seconds</b>!</p>
           </li>
         </ol>
 
@@ -140,25 +116,12 @@
           <span>Your title depends on how many brands you match on the first try.</span>
         </div>
 
-        <div class="ht-tiers">
-          <div class="ht-tier t-insider" style="--i:0"><span class="emo">🏆</span><span><b>Yoma Insider</b><em>all on first try</em></span></div>
-          <div class="ht-tier t-explorer" style="--i:1"><span class="emo">⭐</span><span><b>Yoma Explorer</b><em>80%+ first try</em></span></div>
-          <div class="ht-tier t-navigator" style="--i:2"><span class="emo">🧭</span><span><b>Yoma Navigator</b><em>60%+ first try</em></span></div>
-          <div class="ht-tier t-discoverer" style="--i:3"><span class="emo">🌱</span><span><b>Yoma Discoverer</b><em>every player</em></span></div>
-        </div>
 
         <button id="btn-play" class="wl-start ht-start" type="button">
           <span>START GAME</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l12.5 7.5L7 19.5z"/></svg>
         </button>
 
-        <div class="ht-chips ht-rise" style="--d:1.1s">
-          <span><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.6" fill="currentColor"/></svg><span><b data-brandcount>11</b> brands</span></span>
-          <i></i>
-          <span><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5 M3 17.5l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>6 businesses</span>
-          <i></i>
-          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5v4l2.6 1.8M9.5 2.8h5M19 5.5l1.6 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b data-seconds>90</b> seconds</span></span>
-        </div>
       </div>
     </section>
 
@@ -173,59 +136,31 @@
 
       <!-- navy corner: group logos -->
       <div class="cg-logos cg-rise" style="--d:.02s">
-        <div class="cg-logos-row">
-          <img class="ysh" src="assets/logos/yoma-strategic-holdings.png" alt="Yoma Strategic Holdings">
-          <img class="fmi" src="assets/logos/fmi.png" alt="FMI, part of the Yoma Group">
-        </div>
-        <div class="cg-logos-group">YOMA GROUP</div>
+        <img class="cg-grouplogo" src="assets/logos/yoma-group.png" alt="Yoma Strategic Holdings · FMI – Yoma Group">
       </div>
 
       <!-- header: ONE YOMA | Match & Discover -->
       <header class="cg-head cg-rise" style="--d:.08s">
         <div class="cg-mark">
-          <svg class="cg-wing" viewBox="0 0 380 72" aria-hidden="true">
-            <defs><linearGradient id="cgWing" x1="0" x2="1"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#F07400"/></linearGradient></defs>
-            <path d="M0 34 C 80 8, 150 18, 190 62 C 230 18, 300 4, 380 14 C 300 24, 236 44, 190 72 C 140 44, 80 26, 0 34 Z" fill="url(#cgWing)"/>
-          </svg>
           <span class="one">ONE</span><span class="yoma">YOMA</span>
         </div>
         <i class="cg-divider"></i>
         <span class="cg-md">Match &amp; Discover</span>
-        <p class="cg-kicker">EXPLORE OUR BUSINESSES AND BRANDS</p>
       </header>
 
       <!-- progress + timer -->
-      <div class="cg-progress cg-rise" style="--d:.12s">
-        <div class="cg-pips"></div>
-        <b><span data-bizdone>0</span>/<span data-bizmax>3</span></b>
-      </div>
-      <p class="cg-stats cg-rise" style="--d:.14s" data-stats>Businesses done · <b>0</b> brands matched</p>
       <div class="cg-timer" role="timer" aria-live="off">
         <svg viewBox="0 0 180 180" aria-hidden="true">
           <circle class="cg-ring-bg" cx="90" cy="90" r="80"/>
           <circle class="cg-ring-fg" cx="90" cy="90" r="80"/>
         </svg>
-        <div class="cg-timer-text"><span class="cg-timer-value">90</span><small>SEC</small></div>
+        <div class="cg-timer-text"><span class="cg-timer-value">90</span><small>s</small></div>
       </div>
 
-      <!-- left: title -->
+      <!-- title -->
       <div class="cg-left">
-        <span class="cg-pill cg-rise" style="--d:.16s"><b data-bizmax>3</b> BUSINESSES PER GAME</span>
-        <h2 class="cg-title cg-rise" style="--d:.22s">Choose<br><em>a Business</em><br>Category</h2>
-        <svg class="cg-underline cg-rise" style="--d:.3s" viewBox="0 0 300 24" aria-hidden="true"><path d="M4 18 C 90 4, 200 2, 296 8" fill="none" stroke="#F58A1F" stroke-width="7" stroke-linecap="round"/></svg>
-        <div class="cg-info cg-rise" style="--d:.36s">
-          <div class="cg-info-hex">
-            <svg viewBox="0 0 96 96" aria-hidden="true">
-              <path class="rays" d="M48 8v10M24 18l7 7M72 18l-7 7M16 40h9M71 40h9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-              <path class="hand" d="M42 72V40a6 6 0 0 1 12 0v18l4-1a6 6 0 0 1 6 6v0l-2 12c-1 6-6 10-12 10H48c-4 0-7-2-9-5l-9-13a5 5 0 0 1 8-6l4 5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <i class="cg-info-line"></i>
-          <div>
-            <h3>6 businesses · <span data-brandcount>11</span> brands</h3>
-            <p>Some businesses have 2–4 brands. Find them all!</p>
-          </div>
-        </div>
+        <h2 class="cg-title cg-rise" style="--d:.16s">Your <em>3</em> businesses</h2>
+        <p class="cg-sub cg-rise" style="--d:.22s">Find all their brands!</p>
       </div>
 
       <!-- right: the 6 business categories -->
@@ -247,31 +182,16 @@
       </div>
 
       <div class="cg-logos">
-        <div class="cg-logos-row">
-          <img class="ysh" src="assets/logos/yoma-strategic-holdings.png" alt="Yoma Strategic Holdings">
-          <img class="fmi" src="assets/logos/fmi.png" alt="FMI, part of the Yoma Group">
-        </div>
-        <div class="cg-logos-group">YOMA GROUP</div>
+        <img class="cg-grouplogo" src="assets/logos/yoma-group.png" alt="Yoma Strategic Holdings · FMI – Yoma Group">
       </div>
 
       <header class="cg-head">
         <div class="cg-mark">
-          <svg class="cg-wing" viewBox="0 0 380 72" aria-hidden="true">
-            <defs><linearGradient id="brWing" x1="0" x2="1"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#F07400"/></linearGradient></defs>
-            <path d="M0 34 C 80 8, 150 18, 190 62 C 230 18, 300 4, 380 14 C 300 24, 236 44, 190 72 C 140 44, 80 26, 0 34 Z" fill="url(#brWing)"/>
-          </svg>
           <span class="one">ONE</span><span class="yoma">YOMA</span>
         </div>
         <i class="cg-divider"></i>
         <span class="cg-md">Match &amp; Discover</span>
-        <p class="cg-kicker">EXPLORE OUR BUSINESSES AND BRANDS</p>
       </header>
-
-      <div class="cg-progress">
-        <div class="cg-pips"></div>
-        <b><span data-bizdone>0</span>/<span data-bizmax>3</span></b>
-      </div>
-      <p class="cg-stats" data-stats>Businesses done · <b>0</b> brands matched</p>
       <div class="cg-timer" role="timer" aria-live="off">
         <svg viewBox="0 0 180 180" aria-hidden="true">
           <circle class="cg-ring-bg" cx="90" cy="90" r="80"/>
@@ -282,44 +202,79 @@
 
       <!-- left: the selected business -->
       <div class="br-left">
-        <span class="cg-pill" id="br-pill">MATCH ITS BRANDS</span>
+        <!-- round tracker: 1 · 40s  2 · 30s  3 · 20s -->
+        <div class="br-rounds" id="br-picks"></div>
+        <!-- current business: compact, animated -->
         <div class="br-cat" id="br-cat">
-          <span class="br-cat-icon"><img id="br-cat-icon" src="" alt=""></span>
-          <strong id="br-cat-name">Real Estate</strong>
+          <span class="br-cat-glow" aria-hidden="true"></span>
+          <img class="br-cat-art" id="br-cat-art" src="" alt="" hidden>
+          <span class="br-cat-txt"><small id="br-pill">ROUND 1 · FIND ITS BRANDS</small><span class="br-cat-title"><span class="br-cat-icon"><img id="br-cat-icon" src="" alt=""></span><strong id="br-cat-name">Real Estate</strong></span></span>
           <span class="br-cat-count" id="br-cat-count">0/1</span>
         </div>
+        <!-- brand slots fill with logos as they are found -->
+        <div class="br-slots" id="br-slots"></div>
         <p class="br-find" id="br-find">Find the <b>1</b> brand</p>
-        <div class="br-picks" id="br-picks"></div>
+        <span class="br-penalty"><b>✕</b> Wrong tap = <b>−5 sec</b></span>
+      </div>
+
+      <!-- big timer bar: drains and changes colour (green → yellow → orange → red) -->
+      <div class="tb" id="tb" role="timer" aria-live="off">
+        <div class="tb-label">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 9.5v4.2l2.6 1.6M9.5 2.8h5M12 2.8v3.2M18.6 6.4l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <b id="tb-secs">90</b><span>sec left</span>
+        </div>
+        <div class="tb-track"><i class="tb-fill" id="tb-fill"></i></div>
+        <span class="tb-minus" id="tb-minus" aria-hidden="true">−5s</span>
+      </div>
+
+      <!-- ROUND splash: "ROUND 2 · Tourism · 30 SECONDS · GO!" -->
+      <div class="rs" id="rs" hidden aria-live="assertive">
+        <div class="rs-card" id="rs-card">
+          <small class="rs-kicker">ROUND <b id="rs-no">1</b> OF 3</small>
+          <img class="rs-art" id="rs-art" src="" alt="" hidden>
+          <span class="rs-title"><span class="rs-icon"><img id="rs-icon" src="" alt=""></span><strong id="rs-name">Financial Services</strong></span>
+          <span class="rs-time"><b id="rs-secs">40</b> SECONDS</span>
+          <span class="rs-go">GO!</span>
+        </div>
       </div>
 
       <!-- right: all the brands (6 + 5 layout) -->
       <div class="br-grid" id="br-grid"></div>
 
+      <!-- TIME'S UP pop-up: bold banner + clear score + invitation to try again -->
+      <div class="dc tu" id="tu" hidden role="dialog" aria-modal="true" aria-labelledby="tu-title">
+        <div class="tz" id="tu-card">
+          <p class="tz-kicker" id="tu-pill">TIME'S UP</p>
+          <h3 class="tz-title" id="tu-title">Nice try!</h3>
+          <div class="tz-score"><b id="tu-found">2</b><span>/<i id="tu-total">6</i></span></div>
+          <!-- kept for the game logic, not shown in this design -->
+          <div class="tz-hidden" aria-hidden="true"><p id="tu-sub"></p><i id="tu-fill"></i><p id="tu-tier"></p><p id="tu-hype"></p></div>
+          <div class="tz-missed-wrap">
+            <p class="tz-label">Still to discover</p>
+            <div class="tz-missed" id="tu-missed"></div>
+          </div>
+          <div class="tz-actions">
+            <button class="tz-retry" id="tu-retry" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Try again</button>
+            <button class="tz-next" id="tu-next" type="button">See my result
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <p class="tz-auto">Your result opens in <b id="tu-secs">12</b>s</p>
+        </div>
+      </div>
+
       <!-- DISCOVERY pop-up after every correct brand (auto-closes after 15 s) -->
       <div class="dc" id="dc" hidden role="dialog" aria-modal="true" aria-labelledby="dc-title">
-        <div class="dx-card" id="dc-card">
-          <i class="dx-accent"></i>
-          <div class="dx-top">
-            <span class="dx-pill">DISCOVERY</span>
-            <span class="dx-first" id="dc-first">★ First try!</span>
-          </div>
-          <div class="dx-main">
-            <div class="dx-logo" id="dc-visual"><div class="dx-plate" id="dc-logo"></div></div>
-            <div class="dx-info">
-              <small class="dx-kicker">YOU DISCOVERED</small>
-              <h3 class="dx-name" id="dc-title">Yoma Land</h3>
-              <div class="dx-tags">
-                <span class="dx-biz"><img id="dc-sector-icon" src="" alt=""><span id="dc-sector-name">Real Estate</span></span>
-                <span class="dx-count" id="dc-part">1 of 1 found</span>
-              </div>
-            </div>
-          </div>
-          <p class="dx-desc" id="dc-desc">A leading property developer building safe, vibrant townships.</p>
-          <div class="dx-foot">
-            <button class="dx-next" id="dc-next" type="button"><span id="dc-next-label">NEXT BRAND</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
-            <div class="dx-auto"><div class="dx-bar"><i id="dc-bar"></i></div><span>Continues in <b id="dc-secs">15</b>s · timer paused</span></div>
-          </div>
+        <div class="dx-card dz" id="dc-card">
+          <span class="dz-first" id="dc-first">FIRST TRY!</span>
+          <div class="dz-logo" id="dc-visual"><div class="dz-plate" id="dc-logo"></div></div>
+          <h3 class="dz-name" id="dc-title">Yoma Land</h3>
+          <span class="dz-biz"><img id="dc-sector-icon" src="" alt=""><span id="dc-sector-name">Real Estate</span></span>
+          <span class="dz-count" id="dc-part">1 of 1 found</span>
+          <p class="dz-desc" id="dc-desc">A leading property developer building safe, vibrant townships.</p>
+          <button class="dz-next" id="dc-next" type="button"><span id="dc-next-label">Next brand</span></button>
+          <div class="dz-auto"><div class="dz-bar"><i id="dc-bar"></i></div><span>Continues in <b id="dc-secs">15</b>s</span></div>
         </div>
       </div>
 
@@ -342,7 +297,7 @@
     <!-- ============ 3b. FLIP (previous version, not used in the new flow) & MATCH GAME ============ -->
     <section id="screen-game" class="screen" aria-label="Flip and match game">
       <header class="hud">
-        <img class="brand-logo sm" src="assets/logos/yoma-strategic-holdings.png" alt="Yoma Strategic Holdings">
+        <img class="brand-logo sm recap-grouplogo" src="assets/logos/yoma-group.png" alt="Yoma Strategic Holdings · FMI – Yoma Group">
 
         <div class="hud-timer" id="hud-timer" role="timer" aria-live="off">
           <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
@@ -389,7 +344,7 @@
     <!-- ============ 4. FAMILY RECAP (sectors & their brands) ============ -->
     <section id="screen-recap" class="screen" aria-label="Sectors and brands recap">
       <header class="recap-head">
-        <img class="brand-logo sm" src="assets/logos/yoma-strategic-holdings.png" alt="Yoma Strategic Holdings">
+        <img class="brand-logo sm recap-grouplogo" src="assets/logos/yoma-group.png" alt="Yoma Strategic Holdings · FMI – Yoma Group">
         <div class="recap-title">
           <p class="recap-kicker">6 Sectors · <span data-brandcount>11</span> Brands</p>
           <h2>Meet the ONE YOMA Family</h2>
@@ -411,40 +366,34 @@
 
     <!-- ============ 4. RESULT ============ -->
     <section id="screen-result" class="screen" aria-label="Your result">
-      <div class="result-wrap">
-        <div class="result-medal" id="result-medal">
-          <div class="medal-hex"><span id="result-medal-icon">★</span></div>
+      <div class="cg-logos rz-logos"><img class="cg-grouplogo" src="assets/logos/yoma-group.png" alt="Yoma Strategic Holdings · FMI – Yoma Group"></div>
+      <header class="cg-head rz-head"><h1 class="cg-mark"><span class="one">ONE</span><span class="yoma">YOMA</span></h1><span class="cg-divider" aria-hidden="true"></span><span class="cg-md">Match &amp; Discover</span></header>
+
+      <div class="rz">
+        <!-- medal: assets/medals/<tier>.png -->
+        <div class="rz-medal-wrap" id="result-medal">
+          <img class="rz-medal" id="result-medal-img" src="" alt="">
+          <span id="result-medal-icon" hidden>★</span>
+        </div>
+        <p class="rz-tier" id="result-eyebrow">Yoma Insider</p>
+        <h2 class="rz-title" id="result-title">Every match is a new <em>discovery!</em></h2>
+        <p class="rz-msg" id="result-message"></p>
+
+        <div class="rz-stats">
+          <div class="rz-stat"><span class="rz-val"><b id="result-score">2</b>/<i id="result-total">6</i></span><span class="rz-lbl">Brands found</span></div>
+          <div class="rz-stat"><span class="rz-val"><b id="result-misses">0</b></span><span class="rz-lbl">Wrong taps</span></div>
+          <div class="rz-stat"><span class="rz-val"><b id="result-time">0.0</b>s</span><span class="rz-lbl" id="result-time-label">Time</span></div>
         </div>
 
-        <div class="result-body">
-          <p class="result-eyebrow" id="result-eyebrow">🏆 Yoma Insider</p>
-          <h2 class="result-title" id="result-title">You're a ONE YOMA Champion!</h2>
-          <p class="result-message" id="result-message"></p>
+        <p class="rz-meta" id="claim-stamp">GAME #001 · --:--:--</p>
+        <!-- prize details kept for staff/logic, not shown in this design -->
+        <div hidden><span id="claim-prize"></span><span id="claim-tier"></span></div>
 
-          <div class="result-stats">
-            <div class="stat"><span class="stat-value"><b id="result-score">10</b>/<i id="result-total">10</i></span><span class="stat-label">Brands found</span></div>
-            <div class="stat"><span class="stat-value"><b id="result-misses">0</b></span><span class="stat-label">Wrong taps</span></div>
-            <div class="stat"><span class="stat-value"><b id="result-time">0.0</b>s</span><span class="stat-label" id="result-time-label">Completion time</span></div>
-          </div>
-
-          <div class="claim-box" id="claim-box">
-            <div class="claim-head">CLAIM YOUR GIFT!</div>
-            <div class="claim-prize" id="claim-prize">Yoma Insider Gift</div>
-            <p class="claim-note">Event staff will verify the result and distribute the corresponding prize.</p>
-            <div class="claim-meta"><span id="claim-tier">GOLD</span><span id="claim-stamp">--:--:--</span></div>
-          </div>
-
-          <div class="result-actions">
-            <button id="btn-restart" class="btn btn-secondary btn-lg" type="button">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>RESTART</span>
-            </button>
-            <div class="idle-meter" aria-hidden="true">
-              <div class="idle-bar"><i id="idle-fill"></i></div>
-              <span>Next player in <b id="idle-seconds">12</b>s</span>
-            </div>
-          </div>
-        </div>
+        <button id="btn-restart" class="rz-restart" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Restart</span>
+        </button>
+        <p class="rz-auto">Next player in <b id="idle-seconds">12</b>s<i id="idle-fill" hidden></i></p>
       </div>
     </section>
 
