@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240"><defs>
+<linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC100"/><stop offset="1" stop-color="#FF7300"/></linearGradient>
+<linearGradient id="od" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F29A00"/><stop offset="1" stop-color="#D85A00"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02C2E6"/><stop offset="1" stop-color="#235EBD"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E86C9"/><stop offset="1" stop-color="#163F8C"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9FAFF"/><stop offset="1" stop-color="#8FDDF5"/></linearGradient>
+<linearGradient id="cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8A00"/><stop offset=".35" stop-color="#FFD24D"/><stop offset="1" stop-color="#E86400"/></linearGradient>
+<radialGradient id="dome" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#FFB000"/><stop offset="1" stop-color="#F06A00"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs><ellipse cx="60" cy="108" rx="42" ry="6" fill="#0A2A5E" opacity=".22" filter="url(#sh)"/>
+<circle cx="60" cy="60" r="28" fill="url(#od)" transform="translate(2 3)"/>
+<circle cx="60" cy="60" r="28" fill="url(#o)"/>
+<circle cx="60" cy="60" r="18" fill="#FFD24D"/><circle cx="60" cy="60" r="16" fill="url(#dome)"/>
+<path d="M42 47a22 22 0 0 1 14-12" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/>
+<path d="M14 22v20a7 7 0 0 0 7 7h0a7 7 0 0 0 7-7V22" stroke="url(#b)" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M21 22v18" stroke="url(#b)" stroke-width="4" stroke-linecap="round"/>
+<rect x="18" y="48" width="6" height="52" rx="3" fill="url(#b)"/>
+<path d="M98 100V20c-9 5-13 18-13 34v8h8v38z" fill="url(#b)"/><path d="M97 24c-5 5-7 14-7 26" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".6"/></svg>
