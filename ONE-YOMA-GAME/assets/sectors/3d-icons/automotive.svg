@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240"><defs>
+<linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC100"/><stop offset="1" stop-color="#FF7300"/></linearGradient>
+<linearGradient id="od" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F29A00"/><stop offset="1" stop-color="#D85A00"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02C2E6"/><stop offset="1" stop-color="#235EBD"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E86C9"/><stop offset="1" stop-color="#163F8C"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9FAFF"/><stop offset="1" stop-color="#8FDDF5"/></linearGradient>
+<linearGradient id="cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8A00"/><stop offset=".35" stop-color="#FFD24D"/><stop offset="1" stop-color="#E86400"/></linearGradient>
+<radialGradient id="dome" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#FFB000"/><stop offset="1" stop-color="#F06A00"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs><ellipse cx="60" cy="108" rx="42" ry="6" fill="#0A2A5E" opacity=".22" filter="url(#sh)"/>
+<path d="M10 82V68c0-6 4-10 10-11l16-3 12-15c3-3 6-5 10-5h20c4 0 8 2 11 5l12 14 8 2c6 2 9 6 9 11v14z" fill="url(#b)"/>
+<path d="M10 76h98v6H10z" fill="url(#bd)"/>
+<path d="M42 54l10-13c2-2 4-3 7-3h8v16z" fill="url(#g)"/><path d="M72 38h7c3 0 5 1 7 3l10 13H72z" fill="url(#g)"/>
+<path d="M46 52l8-10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<rect x="98" y="62" width="9" height="6" rx="3" fill="#FFC100"/><rect x="10" y="64" width="7" height="5" rx="2.5" fill="#FF7300"/>
+<path d="M16 60h88" stroke="#fff" stroke-width="2" opacity=".35"/>
+<circle cx="32" cy="84" r="13" fill="#0A2A5E"/><circle cx="32" cy="84" r="6" fill="url(#o)"/>
+<circle cx="88" cy="84" r="13" fill="#0A2A5E"/><circle cx="88" cy="84" r="6" fill="url(#o)"/></svg>

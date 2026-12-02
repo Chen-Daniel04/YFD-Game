@@ -162,7 +162,7 @@
 
   // PRD 3.7 – prize tiers (rule adapted for the guided flip wall, see CONFIG)
   // Result titles – by brands matched on the FIRST TRY.
-  // Table (out of 10): 10/10 Insider · 8–9 Explorer · 6–7 Navigator · <6 Discoverer.
+  // Titles: 100% Insider · 80%+ Explorer · everyone else Navigator (Discoverer removed).
   // A game has 3 businesses (3–8 brands), so the same table is applied as a share: 100% · 80% · 60%.
   // prize = what staff hand out for each title (edit freely).
   // DRAFT prizes – replace with the final gifts. Shown on the How to Play "Rewards" panel AND the result screen.
@@ -201,8 +201,7 @@
     const share = target > 0 ? firstTry / target : 0;
     if (share >= TIER_RULES.INSIDER) return 'insider';
     if (share >= TIER_RULES.EXPLORER) return 'explorer';
-    if (share >= TIER_RULES.NAVIGATOR) return 'navigator';
-    return 'discoverer';
+    return 'navigator';                     // Discoverer removed – every other player is a Yoma Navigator
   }
 
   function tierMessage(id, found, firstTry, target) {
@@ -486,7 +485,7 @@
     const CH = Math.round(CW * 2 / Math.sqrt(3));
     hex('center', 0, 0, CW, CH, 6, '',
       `<span class="num">6</span><span class="big">BUSINESS</span><span class="small">SECTORS</span>`
-      + `<svg viewBox="0 0 130 26"><path d="M0 6 C 30 2, 50 6, 65 22 C 80 6, 100 2, 130 4 C 100 8, 84 12, 65 26 C 46 12, 30 8, 0 6 Z" fill="#F58A1F"/></svg>`);
+      + `<img class="hx-wing" src="assets/logos/yoma-wing.png" alt="">`);   // Yoma wing
   }
   function renderWelcomeHoneycomb() {
     renderRewards();
@@ -1063,6 +1062,7 @@
       el.br.catCount.classList.remove('bump'); reflow(el.br.catCount); el.br.catCount.classList.add('bump');
       const art = document.getElementById('br-cat-art');          // the business's 3-D picture swings for joy
       if (art) { art.classList.remove('swing'); reflow(art); art.classList.add('swing'); }
+      el.br.cat.classList.remove('swing'); reflow(el.br.cat); el.br.cat.classList.add('swing');   // the big icon swings too
       renderBrandSide();
       renderSlots(b.id);
       updateCategoryProgress();
@@ -1164,6 +1164,7 @@
   function showBrandBanner({ kicker, title, sub, sectorId }) {
     const s = sectorById[sectorId], c = HIVE[sectorId];
     el.br.bannerCard.style.cssText = `--c1:${c.c1};--c2:${c.c2};--glow:${c.glow}`;
+    el.br.bannerCard.dataset.cat = sectorId;                        // blue-gradient icon (style.css)
     el.br.bannerKicker.textContent = kicker;
     el.br.bannerIcon.src = s.icon;
     el.br.bannerTitle.textContent = title;
@@ -1254,7 +1255,8 @@
     t.hype.innerHTML = tier === TIERS.insider ? 'Play again and find <b>every</b> brand!'
       : `Play again to become <b>${TIERS.insider.icon} ${esc(TIERS.insider.label)}</b>!`;
     t.missed.innerHTML = missed.map((b) => `
-      <div class="tz-brand"><span class="tz-logo">${brandMark(b)}</span><span class="tz-name">${esc(b.name)}</span></div>`).join('');
+      <div class="tz-brand" data-cat="${b.sector}"><span class="tz-logo">${brandMark(b)}</span><span class="tz-name">${esc(b.name)}</span>
+        <span class="tz-sec"><i></i>${esc(sectorById[b.sector].name)}</span></div>`).join('');
     t.missed.dataset.count = missed.length;                       // fewer brands → bigger tiles (style.css)
     t.fill.style.width = '0%';
     t.root.hidden = false;
@@ -1598,7 +1600,7 @@
           </li>`;
       }).join('');
       const n = brandsOf(sec.id).length;
-      return `<article class="recap-card" style="--sector-color:${sec.color};--i:${i}">
+      return `<article class="recap-card" data-cat="${sec.id}" style="--sector-color:${sec.color};--i:${i}">
           <div class="recap-band"><span class="recap-icon"><img src="${sec.icon}" alt=""></span>
             <span class="recap-sector">${esc(sec.name)}</span><span class="recap-count">${n} ${plural(n, 'brand', 'brands')}</span></div>
           <ul class="recap-brands n${n}">${items}</ul>
@@ -1631,10 +1633,11 @@
     const r = el.result;
 
     el.screens.result.dataset.tier = tierId;
-    r.eyebrow.textContent = tier.label;
-    // headline with its last words in orange, e.g. "Every match is a new <em>discovery!</em>"
-    const acc = tier.accent && tier.title.endsWith(tier.accent) ? tier.accent : '';
-    r.title.innerHTML = acc ? `${esc(tier.title.slice(0, -acc.length))}<em>${esc(acc)}</em>` : esc(tier.title);
+    // "Congratulations!" (orange) · "You are a Yoma Navigator" · the scoring ladder with this player's title lit up
+    r.eyebrow.textContent = '';
+    r.title.innerHTML = `<span class="rz-congrats">Congratulations!</span>`
+      + `<span class="rz-status">You are a <b>${esc(tier.label)}</b></span>`;
+    $('screen-result').dataset.tier = tierId;
     // medal picture for the title (Discoverer falls back to the Navigator medal if its file is missing)
     const medal = $('result-medal-img');
     if (medal) {
@@ -1647,7 +1650,11 @@
       medal.src = tier.medal;
       medal.classList.remove('pop'); reflow(medal); medal.classList.add('pop');
     }
-    r.message.textContent = tierMessage(tierId, found, state.firstTry || 0, target);
+    const SCORE = { insider: '100%', explorer: '80%+', navigator: 'Under 80%' };
+    r.message.innerHTML = ['insider', 'explorer', 'navigator'].map((id) => {
+      const t = TIERS[id];
+      return `<span class="rz-step${id === tierId ? ' on' : ''}"><i>${t.icon}</i><b>${esc(t.label.replace('Yoma ', ''))}</b><small>${SCORE[id]}</small></span>`;
+    }).join('');
     $('result-total').textContent = target;
     r.icon.textContent = tier.icon;
     r.score.textContent = found;
@@ -1660,8 +1667,9 @@
     r.stamp.textContent = `GAME #${String(state.roundNo).padStart(3, '0')} · ${d.toTimeString().slice(0, 8)}`;
 
     show('result');
-    if (tierId === 'insider' || tierId === 'explorer') Sound.play('win');
-    if (tier.confetti) launchConfetti(tier.confetti);
+    Sound.play('win', tierId === 'insider' ? 1 : 0.7);
+    launchConfetti(tier.confetti || 40);                       // everyone gets a celebration
+    if (tierId === 'insider') setTimeout(() => { if (state.screen === 'result') launchConfetti(90); }, 1400);   // second burst for the top title
     startIdleCountdown();
   }
 
@@ -1683,7 +1691,7 @@
   /* -------------------------------------------------------------------
      14. CONFETTI – fixed pool of nodes, reused (no DOM growth over 10h+)
      ------------------------------------------------------------------- */
-  const CONFETTI_COLORS = ['#F58A1F', '#004E95', '#FFD86B', '#3D7CC9', '#17A34A', '#ffffff', '#E9A400'];
+  const CONFETTI_COLORS = ['#FFC100', '#FF7300', '#02C2E6', '#235EBD', '#FFD86B', '#0A2A5E', '#FF9A2E'];
   const confettiPool = [];
   (function buildConfetti() {
     const frag = document.createDocumentFragment();

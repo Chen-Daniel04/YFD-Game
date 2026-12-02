@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240"><defs>
+<linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC100"/><stop offset="1" stop-color="#FF7300"/></linearGradient>
+<linearGradient id="od" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F29A00"/><stop offset="1" stop-color="#D85A00"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02C2E6"/><stop offset="1" stop-color="#235EBD"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E86C9"/><stop offset="1" stop-color="#163F8C"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9FAFF"/><stop offset="1" stop-color="#8FDDF5"/></linearGradient>
+<linearGradient id="cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8A00"/><stop offset=".35" stop-color="#FFD24D"/><stop offset="1" stop-color="#E86400"/></linearGradient>
+<radialGradient id="dome" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#FFB000"/><stop offset="1" stop-color="#F06A00"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs><ellipse cx="60" cy="108" rx="42" ry="6" fill="#0A2A5E" opacity=".22" filter="url(#sh)"/>
+<path d="M14 98h92v8H14z" fill="url(#bd)"/><path d="M20 90h80v8H20z" fill="url(#b)"/>
+<path d="M60 12 108 40H12z" fill="url(#b)"/><path d="M12 40h96v8H12z" fill="url(#bd)"/>
+<path d="M60 19 94 38H26z" fill="#5FD8F2" opacity=".45"/>
+<circle cx="60" cy="31" r="6" fill="url(#o)"/>
+<rect x="24" y="50" width="12" height="40" rx="2" fill="url(#cyl)"/><rect x="22" y="48" width="16" height="4" rx="1" fill="#FFB000"/><rect x="22" y="87" width="16" height="4" rx="1" fill="#E86400"/><rect x="44" y="50" width="12" height="40" rx="2" fill="url(#cyl)"/><rect x="42" y="48" width="16" height="4" rx="1" fill="#FFB000"/><rect x="42" y="87" width="16" height="4" rx="1" fill="#E86400"/><rect x="64" y="50" width="12" height="40" rx="2" fill="url(#cyl)"/><rect x="62" y="48" width="16" height="4" rx="1" fill="#FFB000"/><rect x="62" y="87" width="16" height="4" rx="1" fill="#E86400"/><rect x="84" y="50" width="12" height="40" rx="2" fill="url(#cyl)"/><rect x="82" y="48" width="16" height="4" rx="1" fill="#FFB000"/><rect x="82" y="87" width="16" height="4" rx="1" fill="#E86400"/></svg>
