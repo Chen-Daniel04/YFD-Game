@@ -3437,3 +3437,25 @@ html:has(#rs:not([hidden])), html:has(#rs:not([hidden])) body {
 /* family screen: 3-D icon on a white chip in each blue header */
 .recap-card .recap-icon { background: #fff var(--icon3d) center / 82% no-repeat !important; border-radius: 12px; }
 .recap-card .recap-icon img { opacity: 0; }
+
+.logo-frame { overflow: hidden; }
+
+
+/* =====================================================================
+   MYANMAR TEXT (brand descriptions) · readable Myanmar fonts, taller lines,
+   clean line breaks. Uses the font already on the screen:
+   Windows "Myanmar Text", Android/MAXHUB "Noto Sans Myanmar", or Pyidaungsu/Padauk.
+   Optional: put NotoSansMyanmar-Regular.ttf in assets/fonts/ to bundle a font
+   (a missing file is simply skipped).
+   ===================================================================== */
+@font-face { font-family: "Yoma Myanmar"; font-weight: 400 700; font-display: swap;
+  src: local("Noto Sans Myanmar"), local("Myanmar Text"), local("Pyidaungsu"), local("Padauk"),
+       url("assets/fonts/NotoSansMyanmar-Regular.ttf") format("truetype");
+  unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F; }
+:root { --font: "Inter", "Yoma Myanmar", "Myanmar Text", "Noto Sans Myanmar", "Pyidaungsu", "Padauk", "Segoe UI", Arial, sans-serif; }
+body, .stage { font-family: var(--font); }
+[lang="my"], .dz-desc[lang="my"] {
+  font-family: "Inter", "Yoma Myanmar", "Myanmar Text", "Noto Sans Myanmar", "Pyidaungsu", "Padauk", sans-serif;
+  line-height: 1.85; word-break: normal; overflow-wrap: anywhere; line-break: auto; }
+/* Discovery pop-up: a little smaller text so the longer Myanmar sentences fit in 3–4 lines */
+.dz-desc[lang="my"] { font-size: 23px; max-width: 800px; margin-top: 22px; padding: 4px 0; }

@@ -126,12 +126,12 @@
     'ykko':        { url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZ9KnVjv1cfgQ0qjHV9HEjkz7vhPhcP5aRtA3AQpnehwec5-9JRsGwFew&s=10',
                      fallbacks: [siteIcon('ykko.com.mm')] },
     'yoma-bank':   { url: 'https://fmi.com.mm/wp-content/uploads/2026/07/first-myanmar-investment-fmi-home-banner-yoma-bank-logo.webp',
-                     fallbacks: [siteIcon('yomabank.com')] },
+                     fallbacks: [siteIcon('yomabank.com')], pad: 2 },   // wide wordmark – fits the full width, never cut off
     // official Wave Money wordmark (Wikimedia, 1022×350, cropped) – whole logo shown on a white plate
     'wave-money':  { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/WaveMoney.png?width=800', fit: 'contain', pad: 12, bg: '#ffffff',
                      fallbacks: ['https://en.wikipedia.org/wiki/Special:FilePath/WaveMoney.png', siteIcon('wavemoney.com.mm')] },
     // LinkedIn logos are squares with their own background – shown edge-to-edge
-    'yoma-fleet':  { url: 'https://media.licdn.com/dms/image/v2/D560BAQGq1S0fL2gMCQ/company-logo_200_200/B56Z2pJMh2IUAM-/0/1776659254392/yoma_fleet_logo?e=2147483647&v=beta&t=VML_ByyPSi_MlzVhj5Dc03fmJTfipkIKkFEQafIRnKQ' },
+    'yoma-fleet':  { url: 'https://media.licdn.com/dms/image/v2/D560BAQGq1S0fL2gMCQ/company-logo_200_200/B56Z2pJMh2IUAM-/0/1776659254392/yoma_fleet_logo?e=2147483647&v=beta&t=VML_ByyPSi_MlzVhj5Dc03fmJTfipkIKkFEQafIRnKQ', pad: 2 },
     'pun-hlaing':  { url: 'https://fmi.com.mm/wp-content/uploads/2026/07/first-myanmar-investment-fmi-home-banner-pun-hlaing-hospital-logo.webp',
                      fallbacks: [siteIcon('punhlainghospitals.com')] },
     'yoma-motors': { url: 'https://media.licdn.com/dms/image/v2/D560BAQG8hPzyaIvbyQ/company-logo_200_200/B56ZeG9rMsGQAQ-/0/1750316004716?e=2147483647&v=beta&t=ETl-VHLd1h1nu8s_Chb6LbGhRkL8MfplRVJ98vdhqCU', pad: 4 },
@@ -141,23 +141,23 @@
 
   const BRANDS = [
     { id: 'yoma-land',   name: 'Yoma Land',            mono: 'YL',   sector: 'real-estate',        logo: 'assets/logos/brands/yoma-land.png',
-      desc: 'A leading property developer building safe, vibrant townships such as Star City, Pun Hlaing Estate and Yoma Central.' },
+      desc: 'Star City ၊ Pun Hlaing Estate နဲ့ Yoma Central တို့လိုမျိုး ထင်ရှားပြီး စိတ်ချ၊ လုံခြုံမှုရှိတဲ့ မြို့ပြစီမံကိန်းတွေကို အကောင်အထည်ဖော်နေတဲ့ အိမ်ခြံမြေလုပ်ငန်းရဲ့ ဦးဆောင်ကုမ္ပဏီတစ်ခု ဖြစ်ပါတယ်။' },
     { id: 'kfc',         name: 'KFC',                  mono: 'KFC',  sector: 'consumer',           logo: 'assets/logos/brands/kfc.jpg',
-      desc: 'The first global quick service restaurant brand in Myanmar, open since June 2015 and expanding quickly.' },
+      desc: '၂၀၁၅ ခုနှစ်ကတည်းက မြန်မာနိုင်ငံမှာ စတင်ဖွင့်လှစ်ခဲ့ပြီး လက်ရှိအချိန်ထိ အလျင်အမြန် တိုးတက်လျက်ရှိတဲ့ ကမ္ဘာကျော် ကြက်ကြော်စားသောက်ဆိုင်အမှတ်တံဆိပ်တစ်ခု ဖြစ်ပါတယ်။' },
     { id: 'ykko',        name: 'YKKO',                 mono: 'YKKO', sector: 'consumer',           logo: 'assets/logos/brands/YKKO-Logo.png',
-      desc: 'Founded in Yangon in 1988, YKKO is now one of Myanmar’s largest restaurant chains.' },
+      desc: '၁၉၈၈ ခုနှစ်ကတည်းက ရန်ကုန်မြို့ကနေ စတင်ခဲ့တဲ့ YKKO ဟာ အခုဆို မြန်မာနိုင်ငံရဲ့ အကြီးမားဆုံး စားသောက်ဆိုင်လုပ်ငန်းတွေထဲက တစ်ခုဖြစ်ပါတယ်။' },
     { id: 'yoma-bank',   name: 'Yoma Bank',            mono: 'YB',   sector: 'financial-services', logo: 'assets/logos/brands/yoma-bank.jpg',
-      desc: 'One of Myanmar’s fastest-developing private banks for over 30 years, pioneering digital banking innovations.' },
+      desc: 'နှစ်ပေါင်း ၃၀ ကျော်ကြာ ယုံကြည်စိတ်ချရတဲ့ ဘဏ်ဝန်ဆောင်မှုတွေ ပေးအပ်လာခဲ့ပြီး Digital Banking ဖွံ့ဖြိုးရေးအတွက် ဦးတည်လုပ်ဆောင်နေတဲ့ ပုဂ္ဂလိကဘဏ်တစ်ခု ဖြစ်ပါတယ်။' },
     { id: 'wave-money',  name: 'Wave Money',           mono: 'WM',   sector: 'financial-services', logo: 'assets/logos/brands/wave-money.png',
-      desc: 'Since 2016, Wave Money has built a substantial financial services platform throughout Myanmar.' },
+      desc: '၂၀၁၆ ခုနှစ်ကတည်းက မြန်မာနိုင်ငံတစ်ဝန်း ငွေလွှဲ၊ ငွေပေးချေမှုနဲ့ အခြားဘဏ္ဍာရေးဝန်ဆောင်မှုတွေကို လွယ်ကူစွာ အသုံးပြုနိုင်အောင် ဆောင်ရွက်ပေးနေတဲ့ ဝန်ဆောင်မှုတစ်ခု ဖြစ်ပါတယ်။' },
     { id: 'yoma-fleet',  name: 'Yoma Fleet',           mono: 'YF',   sector: 'financial-services', logo: 'assets/logos/brands/Yoma Fleet.png',
-      desc: 'One of the largest vehicle lease and rental operators in Myanmar.' },
+      desc: 'ယာဉ်ငှားရမ်းခြင်းနဲ့ Fleet Management ဝန်ဆောင်မှုဆိုင်ရာ မြန်မာနိုင်ငံရဲ့ အကြီးမားဆုံး ကုမ္ပဏီတစ်ခု ဖြစ်ပါတယ်။' },
     { id: 'pun-hlaing',  name: 'Pun Hlaing Hospitals', mono: 'PH',   sector: 'health-care',        logo: 'assets/logos/brands/Pun Hlaing Hospitals.png',
-      desc: 'Its flagship hospital at Pun Hlaing Estate is the first and only JCI-accredited hospital in Myanmar.' },
+      desc: 'Pun Hlaing Estate မှာရှိတဲ့ အထင်ကရဆေးရုံကြီးဟာ မြန်မာနိုင်ငံရဲ့ ပထမဆုံးနဲ့ တစ်ခုတည်းသော JCI အသိအမှတ်ပြု ဆေးရုံ ဖြစ်ပါတယ်။' },
     { id: 'yoma-motors', name: 'Yoma Motors',          mono: 'YM',   sector: 'automotive',         logo: 'assets/logos/brands/YOMA Motors.jpg',
-      desc: 'Imports, distributes and services leading brands such as New Holland, Case, Hino and FPT, with eight branches nationwide.' },
+      desc: 'New Holland ၊ Case ၊ Hino နဲ့ FPT တို့လို ကမ္ဘာကျော်အမှတ်တံဆိပ်တွေကို တင်သွင်း၊ ဖြန့်ချိပြီး After-sales Service တွေကို နိုင်ငံတစ်ဝန်း ဘဏ်ခွဲ ၈ ခုမှတစ်ဆင့် ပံ့ပိုးပေးလျက်ရှိပါတယ်။' },
     { id: 'memories',    name: 'Memories Group',       mono: 'MG',   sector: 'tourism',            logo: 'assets/logos/brands/Memories Group.png',
-      desc: 'A leading tourism company delivering beautifully crafted, one-of-a-kind experiences in Myanmar.' },
+      desc: 'မြန်မာနိုင်ငံအနှံ့မှာ ထူးခြားပြီး အမြဲအမှတ်ရနေစေမဲ့ ခရီးသွားအတွေ့အကြုံတွေကို ဖန်တီးပေးလျက်ရှိတဲ့ ခရီးသွားလုပ်ငန်းရဲ့ ဦးဆောင်ကုမ္ပဏီတစ်ခု ဖြစ်ပါတယ်။' },
   ];
 
   // PRD 3.7 – prize tiers (rule adapted for the guided flip wall, see CONFIG)
@@ -1103,6 +1103,7 @@
     d.sectorName.textContent = s.name;
     d.title.textContent = b.name;
     d.desc.textContent = b.desc;
+    d.desc.lang = /[\u1000-\u109F]/.test(b.desc) ? 'my' : 'en';   // Myanmar text → Myanmar fonts + line breaking
     const total = brandsOf(s.id).length, got = total - leftIn(s.id).length;
     d.part.textContent = `${got} of ${total} found`;
     d.first.hidden = !first;
